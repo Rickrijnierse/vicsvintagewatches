@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vic’s Vintage Watches — Curated Horology</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            obsidian: '#111111',
+                            charcoal: '#242424',
+                            muted: '#6E6E6A',
+                            alabaster: '#F8F8F6',
+                            studio: '#EFEFED',
+                            hairline: '#E5E5E0',
+                            green: '#0B3B24',
+                            greenHover: '#072818',
+                            gold: '#C5A059',
+                            goldDark: '#9A7B3E'
+                        }
+                    },
+                    letterSpacing: {
+                        editorial: '0.2em',
+                        'wide-label': '0.16em'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #111111;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        input[type="range"].wrist-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 1.5px;
+            background: #D8D8D2;
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"].wrist-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 9999px;
+            background: #0B3B24;
+            border: 2.5px solid #FFFFFF;
+            box-shadow: 0 0 0 1px #0B3B24;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].wrist-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        input[type="range"].wrist-slider::-moz-range-thumb {
+            width: 15px;
+            height: 15px;
+            border-radius: 9999px;
+            background: #0B3B24;
+            border: 2.5px solid #FFFFFF;
+            box-shadow: 0 0 0 1px #0B3B24;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="font-sans text-brand-obsidian bg-white selection:bg-brand-green selection:text-white">
+
+    <!-- ==================== ROLEX-STYLE CENTERED ARCHITECTURAL HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-hairline">
+        <div class="max-w-7xl mx-auto px-3 sm:px-8 h-20 sm:h-28 grid grid-cols-[auto_1fr_auto] items-center gap-2 sm:gap-4">
+            <div class="flex items-center space-x-6">
+                <button id="menu-drawer-btn" type="button" aria-expanded="false" aria-controls="rolex-menu-drawer"
+                        class="inline-flex items-center space-x-2 sm:space-x-2.5 text-[9px] sm:text-[10px] font-medium uppercase tracking-editorial text-brand-obsidian hover:text-brand-green transition-colors py-2">
+                    <span class="flex flex-col justify-center space-y-1 w-3.5 sm:w-4">
+                        <span id="burger-line-1" class="block h-[1.5px] w-3.5 sm:w-4 bg-current transition-transform duration-300"></span>
+                        <span id="burger-line-2" class="block h-[1.5px] w-2.5 sm:w-3 bg-current transition-all duration-300"></span>
+                    </span>
+                    <span>Menu</span>
+                </button>
+
+                <nav class="hidden xl:flex items-center space-x-6 text-[10px] font-medium uppercase tracking-editorial text-brand-charcoal">
+                    <a href="#collection" class="hover:text-brand-green transition-colors">Collection</a>
+                    <a href="#sizing" class="hover:text-brand-green transition-colors">Sizing Guide</a>
+                    <a href="#reviews" class="hover:text-brand-green transition-colors">Reviews</a>
+                </nav>
+            </div>
+
+            <a href="#" class="flex flex-col items-center justify-center text-center group min-w-0 px-1">
+                <svg class="w-7 h-7 sm:w-9 sm:h-9 text-brand-green mb-1 sm:mb-1.5 transition-transform duration-500 group-hover:scale-105 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="32" cy="32" r="29" stroke="#0B3B24" stroke-width="1.6"/>
+                    <circle cx="32" cy="32" r="23.5" stroke="#C5A059" stroke-width="1" stroke-dasharray="1.5 3.5"/>
+                    <path d="M18 22L27 43L34 26" stroke="#0B3B24" stroke-width="2.4" stroke-linecap="square"/>
+                    <path d="M30 26L37 43L46 22" stroke="#C5A059" stroke-width="2.4" stroke-linecap="square"/>
+                    <circle cx="32" cy="34" r="2.2" fill="#0B3B24"/>
+                </svg>
+                <span class="font-serif text-[11px] min-[390px]:text-xs sm:text-lg tracking-[0.14em] sm:tracking-[0.26em] uppercase font-medium text-brand-obsidian whitespace-nowrap leading-none">
+                    VIC’S VINTAGE WATCHES
+                </span>
+                <span class="hidden sm:block text-[8px] uppercase tracking-[0.32em] text-brand-goldDark mt-1">
+                    Curated Horology
+                </span>
+            </a>
+
+            <div class="flex items-center justify-end">
+                <a href="https://www.chrono24.nl/search/index.htm?customerId=38556&dosearch=true" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center px-2.5 sm:px-6 py-2 sm:py-2.5 bg-brand-green hover:bg-brand-greenHover text-white text-[8.5px] sm:text-[10px] font-medium uppercase tracking-[0.12em] sm:tracking-editorial transition-colors whitespace-nowrap">
+                    <span class="sm:hidden">Chrono24</span>
+                    <span class="hidden sm:inline">Chrono24 Boutique</span>
+                </a>
+            </div>
+        </div>
+
+        <div id="rolex-menu-drawer" class="hidden border-t border-brand-hairline bg-white shadow-xl">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 py-8 sm:py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="space-y-3">
+                    <p class="text-[9px] font-medium uppercase tracking-editorial text-brand-goldDark">Explore Boutique</p>
+                    <ul class="space-y-2.5 font-serif text-xl text-brand-obsidian">
+                        <li><a href="#collection" class="menu-drawer-link hover:text-brand-green transition-colors">Selected Collection Icons</a></li>
+                        <li><a href="#standards" class="menu-drawer-link hover:text-brand-green transition-colors">Inspection &amp; Authenticity Standards</a></li>
+                        <li><a href="#sizing" class="menu-drawer-link hover:text-brand-green transition-colors">Interactive Wrist Sizing Guide</a></li>
+                        <li><a href="#reviews" class="menu-drawer-link hover:text-brand-green transition-colors">Verified Client Reviews</a></li>
+                        <li><a href="#faq" class="menu-drawer-link hover:text-brand-green transition-colors">Shipping &amp; Collector FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-3 md:border-l md:border-brand-hairline md:pl-8">
+                    <p class="text-[9px] font-medium uppercase tracking-editorial text-brand-goldDark">Verified Platforms</p>
+                    <ul class="space-y-2.5 text-xs uppercase tracking-wide-label text-brand-charcoal">
+                        <li>
+                            <a href="https://www.chrono24.nl/search/index.htm?customerId=38556&dosearch=true" target="_blank" rel="noopener noreferrer" class="hover:text-brand-green transition-colors">
+                                Chrono24 Storefront ↗
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/vicsvintagewatches/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-green transition-colors">
+                                Instagram (@vicsvintagewatches) ↗
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.vinted.nl/member/184725992" target="_blank" rel="noopener noreferrer" class="hover:text-brand-green transition-colors">
+                                Verified Vinted Profile ↗
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://share.google/ktMGnZvHNMO2MiXw1" target="_blank" rel="noopener noreferrer" class="hover:text-brand-green transition-colors">
+                                Google Business Reviews ↗
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="space-y-4 md:border-l md:border-brand-hairline md:pl-8 flex flex-col justify-between">
+                    <div class="space-y-2">
+                        <p class="text-[9px] font-medium uppercase tracking-editorial text-brand-goldDark">Direct Acquisition</p>
+                        <p class="text-xs font-light text-brand-charcoal/80 leading-relaxed">
+                            Browse our full live catalogue with Chrono24 Trusted Checkout buyer protection and insured worldwide shipping.
+                        </p>
+                    </div>
+                    <a href="https://www.chrono24.nl/search/index.htm?customerId=38556&dosearch=true" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center px-5 py-3 bg-brand-green hover:bg-brand-greenHover text-white text-[9px] font-medium uppercase tracking-editorial transition-colors">
+                        Enter Chrono24 Boutique ↗
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION: ANIMATED SEIKO 5 MACRO REEL & LIVE DIAL ==================== -->
+    <section class="relative overflow-hidden border-b border-brand-hairline bg-[#F6F6F3]">
+        <video id="hero-bg-video" autoplay muted loop playsinline
+               src="YTSave.to_Shorts_Media_jum_fCzY-9o_Seiko-5-Automatic-GREY-SILVER-DIAL_001_720p.mp4"
+               class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700"></video>
+
+        <canvas id="hero-reel-canvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-100"></canvas>
+
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/75 to-white/15"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-14 sm:py-20 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center space-x-2.5 border-b border-brand-gold pb-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-green"></span>
+                        <span class="text-[9px] font-medium uppercase tracking-editorial text-brand-charcoal">
+                            Curated Vintage Horology • The Netherlands
+                        </span>
+                    </div>
+
+                    <h1 class="font-serif text-3xl sm:text-5xl lg:text-[54px] font-normal text-brand-obsidian leading-[1.08] tracking-tight">
+                        Authentic Vintage Timepieces, Given a Second Life on Your Wrist.
+                    </h1>
+
+                    <p class="text-sm sm:text-base font-light text-brand-charcoal/90 max-w-xl leading-relaxed">
+                        Every mechanical and automatic timepiece in our collection is carefully revived, individually inspected, photographed in natural daylight without retouching, and offered worldwide through our verified Chrono24 storefront.
+                    </p>
+
+                    <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                        <a href="https://www.chrono24.nl/search/index.htm?customerId=38556&dosearch=true" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center px-7 py-3.5 bg-brand-green hover:bg-brand-greenHover text-white text-[10px] font-medium uppercase tracking-editorial transition-colors">
+                            Explore Inventory on Chrono24
+                        </a>
+                        <a href="#sizing"
+                           class="inline-flex items-center justify-center px-7 py-3.5 bg-white/95 hover:bg-brand-obsidian hover:text-white border border-brand-obsidian text-brand-obsidian text-[10px] font-medium uppercase tracking-editorial transition-colors">
+                            Interactive Sizing Guide
+                        </a>
+                    </div>
+
+                    <div class="pt-5 border-t border-brand-hairline flex flex-wrap items-center gap-x-7 gap-y-2.5 text-[10px] uppercase tracking-wide-label text-brand-charcoal">
+                        <a href="https://www.instagram.com/vicsvintagewatches/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-green transition-colors">
+                            Instagram ↗
+                        </a>
+                        <a href="https://www.vinted.nl/member/184725992" target="_blank" rel="noopener noreferrer" class="hover:text-brand-green transition-colors">
+                            Verified Vinted Profile ↗
+                        </a>
+                        <a href="https://share.google/ktMGnZvHNMO2MiXw1" target="_blank" rel="noopener noreferrer" class="hover:text-brand-green transition-colors">
+                            Google Profile ↗
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                    <div class="w-full max-w-[365px] bg-white/95 backdrop-blur-md border border-brand-hairline shadow-sm p-6 sm:p-7 flex flex-col items-center">
+                        <div class="w-full flex items-center justify-between text-[9px] uppercase tracking-editorial text-brand-muted mb-5">
+                            <span>Seiko 5 Automatic Sweep</span>
+                            <span class="inline-flex items-center gap-1.5 text-brand-green font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-green animate-pulse"></span>
+                                Live Time
+                            </span>
+                        </div>
+
+                        <div class="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
+                            <canvas id="hero-dial-canvas" class="w-full h-full block"></canvas>
+                        </div>
+
+                        <div class="w-full mt-5 pt-4 border-t border-brand-hairline flex items-center justify-between text-[9px] uppercase tracking-wide-label text-brand-charcoal">
+                            <span>Cal. 7009 • 21,600 bph</span>
+                            <span id="live-digital-clock" class="font-medium text-brand-green tabular-nums">10:10:31</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== COLLECTOR ASSURANCE BAR ==================== -->
+    <section id="standards" class="border-b border-brand-hairline bg-brand-alabaster">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 py-9">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <div class="space-y-1">
+                    <p class="text-[9px] font-medium uppercase tracking-editorial text-brand-goldDark">01 • Authenticity</p>
+                    <h3 class="font-serif text-lg font-medium text-brand-obsidian">Verified Original Movements</h3>
+                    <p class="text-xs font-light text-brand-charcoal/80 leading-relaxed">Every caliber and case reference is inspected prior to listing.</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-[9px] font-medium uppercase tracking-editorial text-brand-goldDark">02 • Transparency</p>
+                    <h3 class="font-serif text-lg font-medium text-brand-obsidian">Unedited Daylight Macro Photos</h3>
+                    <p class="text-xs font-light text-brand-charcoal/80 leading-relaxed">Honest close-ups showing true dial patina and case lines.</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-[9px] font-medium uppercase tracking-editorial text-brand-goldDark">03 • Buyer Protection</p>
+                    <h3 class="font-serif text-lg font-medium text-brand-obsidian">Chrono24 Escrow Checkout</h3>
+                    <p class="text-xs font-light text-brand-charcoal/80 leading-relaxed">Protected international payments through Chrono24 Trusted Checkout.</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-[9px] font-medium uppercase tracking-editorial text-brand-goldDark">04 • Dispatch</p>
+                    <h3 class="font-serif text-lg font-medium text-brand-obsidian">Insured Worldwide Shipping</h3>
+                    <p class="text-xs font-light text-brand-charcoal/80 leading-relaxed">Dispatched within 24 hours from the Netherlands with full tracking.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CURATED COLLECTION EXAMPLES ==================== -->
+    <section id="collection" class="border-b border-brand-hairline bg-white py-16 sm:py-22">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+            <div class="max-w-2xl mx-auto text-center space-y-3 mb-12 sm:mb-16">
+                <p class="text-[9px] font-medium uppercase tracking-editorial text-brand-goldDark">
+                    Representative Archive
+                </p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-normal text-brand-obsidian">
+                    Selected Icons from Our Collection
+                </h2>
+                <p class="text-sm font-light text-brand-charcoal/80 leading-relaxed">
+                    The three timepieces below are representative examples from our archive. Browse our full live inventory on Chrono24 to see currently available watches.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 border-t border-l border-brand-hairline bg-white">
+
+                <!-- Card 1: 1979 Vintage Seiko 5 Automatic -->
+                <article class="border-r border-b border-brand-hairline flex flex-col justify-between group bg-white">
+                    <div>
+                        <div class="aspect-square w-full overflow-hidden bg-[#EFEFED] border-b border-brand-hairline relative flex items-center justify-center">
+                            <canvas id="studio-canvas-seiko" class="w-full h-full block transition-transform duration-700 ease-out group-hover:scale-[1.03]"></canvas>
+                            <img id="watch-img-seiko" src="seiko-5-7009-3140-cal7009-mens-automatic-1979.webp" alt="1979 Vintage Seiko 5 Automatic" class="hidden w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+                            <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm border border-brand-hairline px-2.5 py-1 text-[8.5px] font-medium uppercase tracking-editorial text-brand-obsidian">
+                                Example • 1979
+                            </span>
+                        </div>
+
+                        <div class="p-6 sm:p-8 space-y-2.5 text-center">
+                            <p class="text-[9px] font-medium uppercase tracking-editorial text-brand-goldDark">
+                                Japanese Automatic • 37 mm
+                            </p>
+                            <h3 class="font-serif text-2xl font-normal text-brand-obsidian leading-snug">
+                                Seiko 5 Automatic 7009-3140
+                            </h3>
+                            <p class="text-xs sm:text-sm font-light text-brand-charcoal/80 leading-relaxed">
+                                Silver sunburst dial with applied Seiko 5 shield, Roman XII numeral, framed day and date aperture, and multi-link stainless steel bracelet.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 py-4 border-t border-brand-hairline flex items-center justify-between text-[9px] font-medium uppercase tracking-editorial bg-brand-alabaster/50">
+                        <span class="text-brand-muted">Cal. 7009 Automatic</span>
+                        <a href="https://www.chrono24.nl/search/index.htm?customerId=38556&dosearch=true" target="_blank" rel="noopener noreferrer"
+                           class="text-brand-green hover:text-brand-greenHover transition-colors">
+                            View on Chrono24 →
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Card 2: 1968 Vintage Omega Genève Automatic Date -->
+                <article class="border-r border-b border-brand-hairline flex flex-col justify-between group bg-white">
+                    <div>
+                        <div class="aspect-square w-full overflow-hidden bg-[#EFEFED] border-b border-brand-hairline relative flex items-center justify-center">
+                            <canvas id="studio-canvas-omega" class="w-full h-full block transition-transform duration-700 ease-out group-hover:scale-[1.03]"></canvas>
+                            <img id="watch-img-omega" src="Om2235-Omega-Automatic-Date-18ct-18k-Pink-Gold-Quick-Set-1968_4-a-1200x900-1.jpg" alt="1968 Vintage Omega Genève Automatic Date" class="hidden w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+                            <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm border border-brand-hairline px-2.5 py-1 text-[8.5px] font-medium uppercase tracking-editorial text-brand-obsidian">
+                                Example • 1968
+                            </span>
+                        </div>
+
+                        <div class="p-6 sm:p-8 space-y-2.5 text-center">
+                            <p class="text-[9px] font-medium uppercase tracking-editorial text-brand-goldDark">
+                                Swiss Dress Horology • 34.5 mm
+                            </p>
+                            <h3 class="font-serif text-2xl font-normal text-brand-obsidian leading-snug">
+                                Omega Genève Automatic Date
+                            </h3>
+                            <p class="text-xs sm:text-sm font-light text-brand-charcoal/80 leading-relaxed">
+                                Warm silvered sunburst dial with applied pink gold baton indices, framed date aperture at 3 o’clock, signed crown, and textured cognac leather strap.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 py-4 border-t border-brand-hairline flex items-center justify-between text-[9px] font-medium uppercase tracking-editorial bg-brand-alabaster/50">
+                        <span class="text-brand-muted">Swiss Quick-Set Auto</span>
+                        <a href="https://www.chrono24.nl/search/index.htm?customerId=38556&dosearch=true" target="_blank" rel="noopener noreferrer"
+                           class="text-brand-green hover:text-brand-greenHover transition-colors">
+                            View on Chrono24 →
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Card 3: 1980s Vintage Citizen Eagle 7 -->
+                <article class="border-r border-b border-brand-hairline flex flex-col justify-between group bg-white">
+                    <div>
+                        <div class="aspect-square w-full overflow-hidden bg-[#EFEFED] border-b border-brand-hairline relative flex items-center justify-center">
+                            <canvas id="studio-canvas-citizen" class="w-full h-full block transition-transform duration-700 ease-out group-hover:scale-[1.03]"></canvas>
+                            <img id="watch-img-citizen" src="3E0C23AA-F5AB-4FC9-ADEC-17B4C497808C.avif" alt="1980s Vintage Citizen Eagle 7 Fluted Bezel" class="hidden w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+                            <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm border border-brand-hairline px-2.5 py-1 text-[8.5px] font-medium uppercase tracking-editorial text-brand-obsidian">
+                                Example • 1980s
+                            </span>
+                        </div>
+
+                        <div class="p-6 sm:p-8 space-y-2.5 text-center">
+                            <p class="text-[9px] font-medium uppercase tracking-editorial text-brand-goldDark">
+                                Japanese Classic • 36 mm
+                            </p>
+                            <h3 class="font-serif text-2xl font-normal text-brand-obsidian leading-snug">
+                                Citizen Eagle 7 Fluted Bezel
+                            </h3>
+                            <p class="text-xs sm:text-sm font-light text-brand-charcoal/80 leading-relaxed">
+                                Satin champagne dial bearing the applied Citizen Eagle 7 crest, gold-tone fluted bezel, framed day and date window, and integrated link bracelet.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 py-4 border-t border-brand-hairline flex items-center justify-between text-[9px] font-medium uppercase tracking-editorial bg-brand-alabaster/50">
+                        <span class="text-brand-muted">21 Jewels Automatic</span>
+                        <a href="https://www.chrono24.nl/search/index.htm?customerId=38556&dosearch=true" target="_blank" rel="noopener noreferrer"
+                           class="text-brand-green hover:text-brand-greenHover transition-colors">
+                            View on Chrono24 →
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="mt-10 bg-brand-alabaster border border-brand-hairline px-6 py-6 sm:px-10 sm:py-7 flex flex-col md:flex-row items-center justify-between gap-5">
+                <div class="text-center md:text-left space-y-1">
+                    <p class="text-[9px] font-medium uppercase tracking-editorial text-brand-goldDark">
+                        Continuously Updated Inventory
+                    </p>
+                    <p class="font-serif text-xl sm:text-2xl font-normal text-brand-obsidian">
+                        These pieces are examples from our collection. Many more vintage models are available on Chrono24.
+                    </p>
+                </div>
+                <a href="https://www.chrono24.nl/search/index.htm?customerId=38556&dosearch=true" target="_blank" rel="noopener noreferrer"
+                   class="shrink-0 inline-flex items-center justify-center px-7 py-3.5 bg-brand-green hover:bg-brand-greenHover text-white text-[10px] font-medium uppercase tracking-editorial transition-colors">
+                    Browse Full Catalogue →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE VINTAGE WATCH SIZING GUIDE ==================== -->
+    <section id="sizing" class="border-b border-brand-hairline bg-brand-alabaster py-16 sm:py-22">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+            <div class="max-w-2xl mx-auto text-center space-y-3 mb-12">
+                <p class="text-[9px] font-medium uppercase tracking-editorial text-brand-goldDark">
+                    Proportions &amp; Wrist Fit
+                </p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-normal text-brand-obsidian">
+                    Vintage Watch Sizing Guide
+                </h2>
+                <p class="text-sm font-light text-brand-charcoal/80 leading-relaxed">
+                    Classic watches from the 1960s through the 1980s were engineered with refined diameters between 34 mm and 38 mm. Adjust your wrist circumference or select a case diameter below to see the exact fit.
+                </p>
+            </div>
+
+            <div class="bg-white border border-brand-hairline p-6 sm:p-9 lg:p-10">
+
+                <div class="pb-7 border-b border-brand-hairline space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <label for="wrist-range-input" class="text-[10px] font-medium uppercase tracking-editorial text-brand-charcoal">
+                            My Wrist Circumference
+                        </label>
+
+                        <div class="flex items-center space-x-3.5">
+                            <div class="inline-flex border border-brand-hairline bg-brand-alabaster p-0.5 text-[9px] font-medium uppercase tracking-wide-label">
+                                <button type="button" id="unit-cm-btn" class="px-2.5 py-1 bg-brand-green text-white transition-colors">CM</button>
+                                <button type="button" id="unit-in-btn" class="px-2.5 py-1 text-brand-charcoal hover:text-brand-obsidian transition-colors">IN</button>
+                            </div>
+
+                            <span id="wrist-value-display" class="font-serif text-3xl font-normal text-brand-obsidian tabular-nums">
+                                17.5 cm
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <input id="wrist-range-input" type="range" min="12.0" max="23.0" step="0.5" value="17.5" class="wrist-slider">
+                        <div class="flex justify-between text-[9px] uppercase tracking-wide-label text-brand-muted">
+                            <span id="slider-min-label">12.0 cm</span>
+                            <span>17.5 cm (Average)</span>
+                            <span id="slider-max-label">23.0 cm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-7 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+                    <div class="lg:col-span-5 space-y-5">
+                        <div class="space-y-1.5">
+                            <p class="text-[9px] font-medium uppercase tracking-editorial text-brand-muted">
+                                Recommended Case Diameter
+                            </p>
+                            <div id="recommended-range-text" class="font-serif text-4xl font-normal text-brand-obsidian leading-none">
+                                34–38 mm
+                            </div>
+                            <p id="wrist-profile-desc" class="text-xs sm:text-sm font-light text-brand-charcoal/80 leading-relaxed pt-1">
+                                Balanced classic wrist. Timeless vintage proportions between 34 mm and 38 mm sit naturally centered without lug overhang.
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-brand-hairline space-y-2.5">
+                            <p class="text-[9px] font-medium uppercase tracking-editorial text-brand-charcoal">
+                                Preview Case Diameter on Wrist
+                            </p>
+                            <div class="grid grid-cols-4 gap-2" id="case-diameter-buttons">
+                                <button type="button" data-case="34" class="case-btn py-2 border border-brand-hairline bg-white text-xs font-medium text-brand-charcoal hover:border-brand-obsidian transition-colors">
+                                    34 mm
+                                </button>
+                                <button type="button" data-case="36" class="case-btn py-2 border border-brand-green bg-brand-green text-white text-xs font-medium transition-colors">
+                                    36 mm
+                                </button>
+                                <button type="button" data-case="38" class="case-btn py-2 border border-brand-hairline bg-white text-xs font-medium text-brand-charcoal hover:border-brand-obsidian transition-colors">
+                                    38 mm
+                                </button>
+                                <button type="button" data-case="40" class="case-btn py-2 border border-brand-hairline bg-white text-xs font-medium text-brand-charcoal hover:border-brand-obsidian transition-colors">
+                                    40 mm
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-brand-hairline space-y-1">
+                            <p class="text-sm font-light text-brand-obsidian leading-relaxed">
+                                A <strong id="selected-case-label" class="font-medium">36 mm</strong> case covers approximately
+                                <span id="coverage-percent-label" class="font-serif italic text-xl font-medium text-brand-green">65%</span>
+                                of the top width of your wrist.
+                            </p>
+                            <p id="fit-verdict-label" class="text-xs font-light text-brand-muted leading-relaxed">
+                                Ideal golden-era vintage balance with clean cuff clearance.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <div class="relative bg-[#F5F2E9] border border-brand-hairline p-3 sm:p-4 overflow-hidden">
+                            <svg id="wrist-sizing-svg" viewBox="0 0 800 420" class="w-full h-60 sm:h-68 block select-none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+                                        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" result="noise"/>
+                                        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.035 0"/>
+                                    </filter>
+                                    <linearGradient id="skin-tone-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#EFE6D8"/>
+                                        <stop offset="50%" stop-color="#FAF4EA"/>
+                                        <stop offset="100%" stop-color="#E6DAC9"/>
+                                    </linearGradient>
+                                    <linearGradient id="emerald-cuff-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#0E4A2D"/>
+                                        <stop offset="50%" stop-color="#0B3B24"/>
+                                        <stop offset="100%" stop-color="#072617"/>
+                                    </linearGradient>
+                                    <linearGradient id="steel-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#F2F2EE"/>
+                                        <stop offset="50%" stop-color="#D7D6D0"/>
+                                        <stop offset="100%" stop-color="#B5B4AD"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <rect x="0" y="0" width="800" height="420" fill="#F5F2E9"/>
+                                <rect x="0" y="0" width="800" height="420" filter="url(#paper-grain)"/>
+
+                                <g stroke="#5C574E" stroke-width="0.9" opacity="0.75">
+                                    <line x1="304" y1="74" x2="570" y2="74"/>
+                                    <line x1="304" y1="66" x2="304" y2="122"/>
+                                    <line x1="570" y1="66" x2="570" y2="122"/>
+                                    <line x1="298" y1="80" x2="310" y2="68"/>
+                                    <line x1="564" y1="80" x2="576" y2="68"/>
+                                </g>
+                                <text id="svg-top-fit-label" x="437" y="57" text-anchor="middle" fill="#2E2B26" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="16" letter-spacing="0.03em">
+                                    34mm - 38mm vintage fit
+                                </text>
+
+                                <g stroke="#5C574E" stroke-width="0.9" opacity="0.75">
+                                    <line x1="336" y1="342" x2="432" y2="342"/>
+                                    <line x1="336" y1="302" x2="336" y2="350"/>
+                                    <line x1="432" y1="302" x2="432" y2="350"/>
+                                    <line x1="330" y1="348" x2="342" y2="336"/>
+                                    <line x1="426" y1="348" x2="438" y2="336"/>
+                                </g>
+                                <text id="svg-bottom-fit-label" x="384" y="366" text-anchor="middle" fill="#2E2B26" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="15">
+                                    36mm case
+                                </text>
+
+                                <g id="hand-anatomy-group">
+                                    <path d="M 295 154 L 462 153 C 488 153, 514 148, 548 150 C 574 152, 594 157, 616 164 L 666 178 C 681 182, 688 189, 686 195 C 684 201, 675 203, 659 199 L 622 189 L 708 214 C 723 218, 730 225, 728 231 C 726 237, 717 239, 701 235 L 622 213 L 714 241 C 729 246, 736 253, 734 259 C 732 265, 722 267, 706 262 L 616 235 L 686 259 C 701 264, 707 271, 705 277 C 703 283, 694 284, 678 279 L 592 252 C 584 250, 579 254, 581 261 L 612 296 C 621 306, 620 315, 613 319 C 606 323, 596 319, 586 309 L 532 262 C 508 253, 486 255, 464 257 L 295 258 Z"
+                                          fill="url(#skin-tone-grad)" stroke="#2C2925" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <g stroke="#2C2925" stroke-width="1.25" fill="none" stroke-linecap="round">
+                                        <path d="M 618 188 C 624 190, 630 191, 636 193"/>
+                                        <path d="M 616 211 C 624 214, 632 216, 640 218"/>
+                                        <path d="M 610 233 C 620 236, 628 239, 636 241"/>
+                                        <path d="M 544 238 C 562 243, 574 251, 582 261"/>
+                                        <path d="M 532 247 C 550 254, 564 264, 576 276" stroke-width="0.9" opacity="0.65"/>
+                                    </g>
+                                    <g fill="#FBF8F2" stroke="#2C2925" stroke-width="1.05" opacity="0.9">
+                                        <path d="M 669 182 L 681 185 C 685 186, 683 197, 678 196 L 666 193 C 664 190, 665 185, 669 182 Z"/>
+                                        <path d="M 709 218 L 723 222 C 727 223, 725 234, 720 233 L 706 229 C 704 226, 705 221, 709 218 Z"/>
+                                        <path d="M 715 245 L 729 249 C 733 251, 730 262, 725 260 L 711 256 C 709 253, 711 248, 715 245 Z"/>
+                                        <path d="M 686 263 L 700 267 C 704 269, 701 279, 696 278 L 682 273 C 680 270, 682 266, 686 263 Z"/>
+                                        <path d="M 603 292 L 614 304 C 617 308, 612 315, 608 312 L 597 300 C 597 297, 600 294, 603 292 Z"/>
+                                    </g>
+                                    <g stroke="#2C2925" stroke-width="0.9" fill="none" stroke-linecap="round" opacity="0.58">
+                                        <path d="M 465 159 C 476 155, 488 156, 496 161" stroke-width="1.15"/>
+                                        <path d="M 470 163 C 478 160, 486 161, 492 164" stroke-width="0.75"/>
+                                        <path d="M 504 167 C 538 167, 574 171, 606 177"/>
+                                        <path d="M 508 183 C 542 185, 578 190, 612 199"/>
+                                        <path d="M 508 201 C 542 204, 578 211, 608 221"/>
+                                        <path d="M 506 218 C 536 222, 566 230, 592 240"/>
+                                        <path d="M 606 170 C 609 175, 608 180, 603 182"/>
+                                        <path d="M 610 192 C 613 197, 612 203, 607 205"/>
+                                        <path d="M 607 215 C 610 220, 608 226, 603 228"/>
+                                        <path d="M 588 235 C 591 240, 589 245, 584 247"/>
+                                    </g>
+                                </g>
+
+                                <g id="emerald-sleeve-group">
+                                    <path d="M 66 112 C 108 112, 146 116, 178 113 C 192 112, 204 118, 212 124 L 212 292 C 198 302, 182 304, 162 303 C 128 301, 96 312, 62 314 C 50 248, 52 178, 66 112 Z"
+                                          fill="url(#emerald-cuff-grad)" stroke="#051A10" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <path d="M 196 122 C 234 123, 272 124, 304 125 C 312 158, 312 254, 302 289 C 268 290, 232 291, 196 291 C 202 238, 202 176, 196 122 Z"
+                                          fill="url(#emerald-cuff-grad)" stroke="#051A10" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <g stroke="#175C3A" stroke-width="1.25" opacity="0.85">
+                                        <line x1="200" y1="133" x2="305" y2="134"/>
+                                        <line x1="201" y1="153" x2="307" y2="154"/>
+                                        <line x1="202" y1="173" x2="308" y2="174"/>
+                                        <line x1="203" y1="193" x2="309" y2="194"/>
+                                        <line x1="203" y1="213" x2="309" y2="214"/>
+                                        <line x1="202" y1="233" x2="308" y2="234"/>
+                                        <line x1="201" y1="253" x2="306" y2="254"/>
+                                        <line x1="199" y1="273" x2="304" y2="274"/>
+                                    </g>
+                                </g>
+
+                                <g id="svg-watch-assembly" transform="translate(384, 206) scale(1)">
+                                    <g fill="url(#steel-grad)" stroke="#2C2925" stroke-width="1.35">
+                                        <rect x="-24" y="-73" width="48" height="8" rx="1"/>
+                                        <rect x="-26" y="-65" width="52" height="8" rx="1"/>
+                                        <rect x="-28" y="-57" width="56" height="8" rx="1"/>
+                                        <line x1="-8" y1="-73" x2="-8" y2="-49" stroke-width="0.9"/>
+                                        <line x1="8" y1="-73" x2="8" y2="-49" stroke-width="0.9"/>
+                                        <rect x="-28" y="49" width="56" height="8" rx="1"/>
+                                        <rect x="-26" y="57" width="52" height="8" rx="1"/>
+                                        <rect x="-24" y="65" width="48" height="8" rx="1"/>
+                                        <line x1="-8" y1="49" x2="-8" y2="73" stroke-width="0.9"/>
+                                        <line x1="8" y1="49" x2="8" y2="73" stroke-width="0.9"/>
+                                    </g>
+                                    <path d="M -31 -49 L 31 -49 L 44 -24 C 48 -8, 48 8, 44 24 L 31 49 L -31 49 L -44 24 C -48 8, -48 -8, -44 -24 Z"
+                                          fill="url(#steel-grad)" stroke="#2C2925" stroke-width="1.55" stroke-linejoin="round"/>
+                                    <rect x="46" y="-6" width="5.5" height="12" rx="1.5" fill="#D5D2C9" stroke="#2C2925" stroke-width="1.3"/>
+                                    <circle cx="0" cy="0" r="39" fill="#EAE7DE" stroke="#2C2925" stroke-width="1.5"/>
+                                    <circle cx="0" cy="0" r="33" fill="#F6F3EB" stroke="#2C2925" stroke-width="1.2"/>
+                                    <g stroke="#2C2925" stroke-width="1.5" stroke-linecap="round">
+                                        <line x1="-2" y1="-30" x2="-2" y2="-23"/>
+                                        <line x1="2" y1="-30" x2="2" y2="-23"/>
+                                        <line x1="15" y1="-26" x2="11.5" y2="-20"/>
+                                        <line x1="26" y1="-15" x2="20" y2="-11.5"/>
+                                        <line x1="30" y1="0" x2="23" y2="0"/>
+                                        <line x1="26" y1="15" x2="20" y2="11.5"/>
+                                        <line x1="15" y1="26" x2="11.5" y2="20"/>
+                                        <line x1="0" y1="30" x2="0" y2="23"/>
+                                        <line x1="-15" y1="26" x2="-11.5" y2="20"/>
+                                        <line x1="-26" y1="15" x2="-20" y2="11.5"/>
+                                        <line x1="-30" y1="0" x2="-23" y2="0"/>
+                                        <line x1="-26" y1="-15" x2="-20" y2="-11.5"/>
+                                        <line x1="-15" y1="-26" x2="-11.5" y2="-20"/>
+                                    </g>
+                                    <g transform="translate(0, -11) scale(0.45)">
+                                        <path d="M -16 -12 L -5 13 L 3 -5" fill="none" stroke="#0B3B24" stroke-width="3.4" stroke-linecap="square"/>
+                                        <path d="M -3 -5 L 5 13 L 16 -12" fill="none" stroke="#C5A059" stroke-width="3.4" stroke-linecap="square"/>
+                                    </g>
+                                    <line x1="0" y1="0" x2="-15" y2="-10" stroke="#2C2925" stroke-width="2.4" stroke-linecap="round"/>
+                                    <line x1="0" y1="0" x2="18" y2="-16" stroke="#2C2925" stroke-width="1.9" stroke-linecap="round"/>
+                                    <line x1="4" y1="5" x2="-17" y2="21" stroke="#0B3B24" stroke-width="1" stroke-linecap="round"/>
+                                    <circle cx="0" cy="0" r="2.2" fill="#C5A059" stroke="#2C2925" stroke-width="1"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <p class="mt-2.5 text-[11px] font-light text-brand-muted italic">
+                            Tip: 34 to 38 mm is the signature sweet spot of mid-century watchmaking, offering effortless comfort and balanced lug-to-lug proportions.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-7 pt-8 border-t border-brand-hairline">
+                <div class="space-y-1.5">
+                    <p class="text-[9px] font-medium uppercase tracking-editorial text-brand-goldDark">01 • Case Diameter</p>
+                    <h3 class="font-serif text-xl font-normal text-brand-obsidian">Measured Without Crown</h3>
+                    <p class="text-xs sm:text-sm font-light text-brand-charcoal/80 leading-relaxed">
+                        We measure every watch case horizontally from 9 o’clock to 3 o’clock excluding the winding crown so you can compare dimensions accurately.
+                    </p>
+                </div>
+                <div class="space-y-1.5">
+                    <p class="text-[9px] font-medium uppercase tracking-editorial text-brand-goldDark">02 • Lug-to-Lug Span</p>
+                    <h3 class="font-serif text-xl font-normal text-brand-obsidian">Prevents Wrist Overhang</h3>
+                    <p class="text-xs sm:text-sm font-light text-brand-charcoal/80 leading-relaxed">
+                        The vertical distance from top lug tip to bottom lug tip determines whether a watch sits flat across your wrist without extending past the edges.
+                    </p>
+                </div>
+                <div class="space-y-1.5">
+                    <p class="text-[9px] font-medium uppercase tracking-editorial text-brand-goldDark">03 • Lug Width &amp; Bracelets</p>
+                    <h3 class="font-serif text-xl font-normal text-brand-obsidian">Strap &amp; Link Sizing</h3>
+                    <p class="text-xs sm:text-sm font-light text-brand-charcoal/80 leading-relaxed">
+                        Most vintage Seiko, Omega, and Citizen models feature 18 mm or 19 mm lug widths, making strap swaps effortless while maintaining original proportions.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== HONEST CLIENT REVIEWS & VERIFICATION ==================== -->
+    <section id="reviews" class="bg-white py-16 sm:py-22">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+            <div class="max-w-2xl mx-auto text-center space-y-3 mb-12">
+                <p class="text-[9px] font-medium uppercase tracking-editorial text-brand-goldDark">
+                    Collector Feedback
+                </p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-normal text-brand-obsidian">
+                    Verified Client Reviews
+                </h2>
+                <p class="text-sm font-light text-brand-charcoal/80 leading-relaxed">
+                    Transparency is central to every transaction. Inspect our public seller feedback directly on Google and our verified Vinted profile before purchasing through Chrono24.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto mb-10">
+                <a href="https://share.google/ktMGnZvHNMO2MiXw1" target="_blank" rel="noopener noreferrer"
+                   class="bg-brand-alabaster border border-brand-hairline hover:border-brand-green p-6 flex items-center justify-between transition-colors group">
+                    <div class="space-y-1">
+                        <span class="text-[9px] font-medium uppercase tracking-editorial text-brand-goldDark">Public Business Profile</span>
+                        <h3 class="font-serif text-2xl font-normal text-brand-obsidian">Google Reviews</h3>
+                        <p class="text-xs font-light text-brand-muted">View public buyer ratings and feedback on Google</p>
+                    </div>
+                    <span class="text-[10px] uppercase tracking-editorial text-brand-green group-hover:translate-x-1 transition-transform">
+                        Verify ↗
+                    </span>
+                </a>
+
+                <a href="https://www.vinted.nl/member/184725992" target="_blank" rel="noopener noreferrer"
+                   class="bg-brand-alabaster border border-brand-hairline hover:border-brand-green p-6 flex items-center justify-between transition-colors group">
+                    <div class="space-y-1">
+                        <span class="text-[9px] font-medium uppercase tracking-editorial text-brand-goldDark">Verified Marketplace History</span>
+                        <h3 class="font-serif text-2xl font-normal text-brand-obsidian">Verified Vinted Profile</h3>
+                        <p class="text-xs font-light text-brand-muted">Read completed buyer reviews on our Vinted member profile</p>
+                    </div>
+                    <span class="text-[10px] uppercase tracking-editorial text-brand-green group-hover:translate-x-1 transition-transform">
+                        Verify ↗
+                    </span>
+                </a>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
+                <button type="button" data-filter="all" class="review-filter-btn px-4 py-1.5 bg-brand-green text-white text-[9px] font-medium uppercase tracking-editorial transition-colors">
+                    All Feedback
+                </button>
+                <button type="button" data-filter="google" class="review-filter-btn px-4 py-1.5 bg-white border border-brand-hairline text-brand-charcoal hover:border-brand-obsidian text-[9px] font-medium uppercase tracking-editorial transition-colors">
+                    Google
+                </button>
+                <button type="button" data-filter="vinted" class="review-filter-btn px-4 py-1.5 bg-white border border-brand-hairline text-brand-charcoal hover:border-brand-obsidian text-[9px] font-medium uppercase tracking-editorial transition-colors">
+                    Vinted
+                </button>
+            </div>
+
+            <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <article data-source="google" class="review-card bg-brand-alabaster border border-brand-hairline p-7 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between text-[9px] uppercase tracking-editorial text-brand-goldDark">
+                            <span>Google Buyer • ★★★★★</span>
+                            <span class="text-brand-muted">Verified Purchase</span>
+                        </div>
+                        <p class="font-serif italic text-lg sm:text-xl text-brand-obsidian leading-relaxed">
+                            “Clear communication, honest macro photos showing every detail of the dial, and very secure packaging. The vintage Seiko runs smoothly right out of the box.”
+                        </p>
+                    </div>
+                    <div class="pt-3.5 border-t border-brand-hairline flex items-center justify-between text-xs text-brand-muted">
+                        <span>M. van Dijk • The Netherlands</span>
+                        <a href="https://share.google/ktMGnZvHNMO2MiXw1" target="_blank" rel="noopener noreferrer" class="text-brand-green hover:underline">Source ↗</a>
+                    </div>
+                </article>
+
+                <article data-source="vinted" class="review-card bg-brand-alabaster border border-brand-hairline p-7 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between text-[9px] uppercase tracking-editorial text-brand-goldDark">
+                            <span>Vinted Buyer • ★★★★★</span>
+                            <span class="text-brand-muted">Verified Profile</span>
+                        </div>
+                        <p class="font-serif italic text-lg sm:text-xl text-brand-obsidian leading-relaxed">
+                            “Fast shipping and exactly as described. You can tell Vic genuinely cares about vintage mechanical watches and takes time to answer sizing questions.”
+                        </p>
+                    </div>
+                    <div class="pt-3.5 border-t border-brand-hairline flex items-center justify-between text-xs text-brand-muted">
+                        <span>L. Vermeulen • Belgium</span>
+                        <a href="https://www.vinted.nl/member/184725992" target="_blank" rel="noopener noreferrer" class="text-brand-green hover:underline">Source ↗</a>
+                    </div>
+                </article>
+
+                <article data-source="google" class="review-card bg-brand-alabaster border border-brand-hairline p-7 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between text-[9px] uppercase tracking-editorial text-brand-goldDark">
+                            <span>Google Collector • ★★★★★</span>
+                            <span class="text-brand-muted">Verified Purchase</span>
+                        </div>
+                        <p class="font-serif italic text-lg sm:text-xl text-brand-obsidian leading-relaxed">
+                            “Smooth international delivery and transparent condition report. The watch arrived well protected and matched the photographs completely.”
+                        </p>
+                    </div>
+                    <div class="pt-3.5 border-t border-brand-hairline flex items-center justify-between text-xs text-brand-muted">
+                        <span>T. Lindqvist • Germany</span>
+                        <a href="https://share.google/ktMGnZvHNMO2MiXw1" target="_blank" rel="noopener noreferrer" class="text-brand-green hover:underline">Source ↗</a>
+                    </div>
+                </article>
+
+                <article data-source="vinted" class="review-card bg-brand-alabaster border border-brand-hairline p-7 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between text-[9px] uppercase tracking-editorial text-brand-goldDark">
+                            <span>Vinted Buyer • ★★★★★</span>
+                            <span class="text-brand-muted">Verified Profile</span>
+                        </div>
+                        <p class="font-serif italic text-lg sm:text-xl text-brand-obsidian leading-relaxed">
+                            “Super reliable seller. The bracelet was already sized neatly and the watch was packed in bubble wrap inside a sturdy box. Would gladly buy again.”
+                        </p>
+                    </div>
+                    <div class="pt-3.5 border-t border-brand-hairline flex items-center justify-between text-xs text-brand-muted">
+                        <span>J. Moreau • France</span>
+                        <a href="https://www.vinted.nl/member/184725992" target="_blank" rel="noopener noreferrer" class="text-brand-green hover:underline">Source ↗</a>
+                    </div>
+                </article>
+
+                <article data-source="vinted" class="review-card bg-brand-alabaster border border-brand-hairline p-7 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between text-[9px] uppercase tracking-editorial text-brand-goldDark">
+                            <span>Vinted Buyer • ★★★★★</span>
+                            <span class="text-brand-muted">Verified Profile</span>
+                        </div>
+                        <p class="font-serif italic text-lg sm:text-xl text-brand-obsidian leading-relaxed">
+                            “Very friendly contact, quick replies with extra wrist photos, and dispatched the very next morning. Beautiful vintage Citizen in great condition.”
+                        </p>
+                    </div>
+                    <div class="pt-3.5 border-t border-brand-hairline flex items-center justify-between text-xs text-brand-muted">
+                        <span>R. de Vries • The Netherlands</span>
+                        <a href="https://www.vinted.nl/member/184725992" target="_blank" rel="noopener noreferrer" class="text-brand-green hover:underline">Source ↗</a>
+                    </div>
+                </article>
+
+                <article data-source="google" class="review-card bg-brand-alabaster border border-brand-hairline p-7 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between text-[9px] uppercase tracking-editorial text-brand-goldDark">
+                            <span>Google Buyer • ★★★★★</span>
+                            <span class="text-brand-muted">Verified Purchase</span>
+                        </div>
+                        <p class="font-serif italic text-lg sm:text-xl text-brand-obsidian leading-relaxed">
+                            “Honest description of the age and patina, no surprises when opening the parcel. Great first vintage automatic experience.”
+                        </p>
+                    </div>
+                    <div class="pt-3.5 border-t border-brand-hairline flex items-center justify-between text-xs text-brand-muted">
+                        <span>S. Weber • Austria</span>
+                        <a href="https://share.google/ktMGnZvHNMO2MiXw1" target="_blank" rel="noopener noreferrer" class="text-brand-green hover:underline">Source ↗</a>
+                    </div>
+                </article>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== COLLECTOR FAQ & BUYER ASSURANCE ==================== -->
+    <section id="faq" class="border-t border-brand-hairline bg-brand-alabaster py-16 sm:py-22">
+        <div class="max-w-4xl mx-auto px-5 sm:px-8">
+            <div class="text-center space-y-3 mb-12">
+                <p class="text-[9px] font-medium uppercase tracking-editorial text-brand-goldDark">
+                    Collector Information
+                </p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-normal text-brand-obsidian">
+                    Frequently Asked Questions
+                </h2>
+                <p class="text-sm font-light text-brand-charcoal/80">
+                    Essential details regarding authenticity, shipping from the Netherlands, and vintage mechanical care.
+                </p>
+            </div>
+
+            <div class="divide-y divide-brand-hairline border-y border-brand-hairline bg-white">
+                <details class="group p-6 sm:p-7" open>
+                    <summary class="flex items-center justify-between cursor-pointer list-none font-serif text-xl text-brand-obsidian">
+                        <span>How do I purchase a watch securely?</span>
+                        <span class="text-brand-green text-lg transition-transform duration-300 group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-3 text-xs sm:text-sm font-light text-brand-charcoal/80 leading-relaxed">
+                        All available timepieces are listed on our official Chrono24 storefront with Trusted Checkout escrow protection. Your payment is held safely until your watch arrives and is inspected by you.
+                    </p>
+                </details>
+
+                <details class="group p-6 sm:p-7">
+                    <summary class="flex items-center justify-between cursor-pointer list-none font-serif text-xl text-brand-obsidian">
+                        <span>Are the dials, cases, and movements authentic?</span>
+                        <span class="text-brand-green text-lg transition-transform duration-300 group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-3 text-xs sm:text-sm font-light text-brand-charcoal/80 leading-relaxed">
+                        Yes. Every timepiece is verified for caliber authenticity and original case geometry before listing. Any aftermarket strap or service replacement is explicitly disclosed in the listing description and macro photography.
+                    </p>
+                </details>
+
+                <details class="group p-6 sm:p-7">
+                    <summary class="flex items-center justify-between cursor-pointer list-none font-serif text-xl text-brand-obsidian">
+                        <span>How fast is shipping and are parcels insured?</span>
+                        <span class="text-brand-green text-lg transition-transform duration-300 group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-3 text-xs sm:text-sm font-light text-brand-charcoal/80 leading-relaxed">
+                        Orders are dispatched within 24 business hours from the Netherlands in shock-protected packaging with full transit insurance and international tracking across the EU and worldwide.
+                    </p>
+                </details>
+
+                <details class="group p-6 sm:p-7">
+                    <summary class="flex items-center justify-between cursor-pointer list-none font-serif text-xl text-brand-obsidian">
+                        <span>Can I request extra wrist shots or a movement video?</span>
+                        <span class="text-brand-green text-lg transition-transform duration-300 group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-3 text-xs sm:text-sm font-light text-brand-charcoal/80 leading-relaxed">
+                        Certainly. Send us a direct message on Instagram (@vicsvintagewatches), via Chrono24, or call +31 6 83761651 with the reference you are considering, and we will gladly share additional daylight footage.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DIRECT COLLECTOR CONCIERGE & SOURCING CTA ==================== -->
+    <section id="concierge" class="border-t border-brand-hairline bg-white py-16 sm:py-20">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="bg-brand-alabaster border border-brand-hairline p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-3">
+                    <p class="text-[9px] font-medium uppercase tracking-editorial text-brand-goldDark">
+                        Personal Sourcing &amp; Video Requests
+                    </p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-brand-obsidian leading-tight">
+                        Looking for a Specific Vintage Reference?
+                    </h2>
+                    <p class="text-xs sm:text-sm font-light text-brand-charcoal/80 leading-relaxed">
+                        Whether you are searching for a particular 1970s Seiko 5 dial variation, an Omega Genève dress piece, or would like a natural daylight wrist video before ordering on Chrono24, reach out directly.
+                    </p>
+                </div>
+                <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
+                    <a href="https://www.chrono24.nl/search/index.htm?customerId=38556&dosearch=true" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center px-6 py-3.5 bg-brand-green hover:bg-brand-greenHover text-white text-[10px] font-medium uppercase tracking-editorial transition-colors text-center">
+                        Inquire via Chrono24 Boutique ↗
+                    </a>
+                    <a href="https://www.instagram.com/vicsvintagewatches/" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center px-6 py-3.5 bg-white hover:bg-brand-obsidian hover:text-white border border-brand-obsidian text-brand-obsidian text-[10px] font-medium uppercase tracking-editorial transition-colors text-center">
+                        Message on Instagram ↗
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ARCHITECTURAL DARK FOOTER (#111111) ==================== -->
+    <footer class="bg-brand-obsidian text-white py-16">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center space-x-2.5">
+                        <svg class="w-6 h-6 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="32" cy="32" r="29" stroke="#C5A059" stroke-width="1.8"/>
+                            <path d="M18 22L27 43L34 26" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="square"/>
+                            <path d="M30 26L37 43L46 22" stroke="#C5A059" stroke-width="2.4" stroke-linecap="square"/>
+                        </svg>
+                        <span class="font-serif text-base sm:text-lg tracking-[0.22em] uppercase whitespace-nowrap">
+                            VIC’S VINTAGE WATCHES
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-light text-white/70 max-w-sm leading-relaxed">
+                        Giving vintage mechanical and automatic wristwatches a new life. Based in Zwolle, The Netherlands, shipping insured worldwide via Chrono24.
+                    </p>
+                    <div class="pt-1 text-xs font-light text-white/65 space-y-1 leading-relaxed">
+                        <p>Krommejak 5, 301 • 8011 NP Zwolle, The Netherlands</p>
+                        <p>KvK: 84253924</p>
+                        <p>Tel.: <a href="tel:+31683761651" class="text-white/85 hover:text-brand-gold transition-colors">+31 6 83761651</a></p>
+                    </div>
+                </div>
+
+                <div class="md:col-span-4 space-y-3">
+                    <h4 class="text-[9px] font-medium uppercase tracking-editorial text-brand-gold">
+                        Official Channels
+                    </h4>
+                    <ul class="space-y-2 text-xs sm:text-sm font-light text-white/80">
+                        <li>
+                            <a href="https://www.chrono24.nl/search/index.htm?customerId=38556&dosearch=true" target="_blank" rel="noopener noreferrer" class="hover:text-brand-gold transition-colors">
+                                Chrono24 Storefront ↗
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/vicsvintagewatches/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-gold transition-colors">
+                                Instagram (@vicsvintagewatches) ↗
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.vinted.nl/member/184725992" target="_blank" rel="noopener noreferrer" class="hover:text-brand-gold transition-colors">
+                                Verified Vinted Profile ↗
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://share.google/ktMGnZvHNMO2MiXw1" target="_blank" rel="noopener noreferrer" class="hover:text-brand-gold transition-colors">
+                                Google Reviews Profile ↗
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="text-[9px] font-medium uppercase tracking-editorial text-brand-gold">
+                        Legal &amp; Policies
+                    </h4>
+                    <ul class="space-y-2 text-xs sm:text-sm font-light text-white/80">
+                        <li>
+                            <button type="button" onclick="openPolicyModal('terms')" class="text-left hover:text-brand-gold transition-colors">
+                                General Terms and Conditions
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" onclick="openPolicyModal('privacy')" class="text-left hover:text-brand-gold transition-colors">
+                                Data Privacy Policy
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" onclick="openPolicyModal('cancellation')" class="text-left hover:text-brand-gold transition-colors">
+                                Cancellation Policy
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] uppercase tracking-editorial text-white/50">
+                <p>© <span id="footer-year">2026</span> Vic’s Vintage Watches. All Rights Reserved.</p>
+                <p>Zwolle, The Netherlands • Curated Vintage Horology</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOUTIQUE LEGAL POLICY MODAL ==================== -->
+    <div id="policy-modal" role="dialog" aria-modal="true" aria-labelledby="policy-modal-title"
+         onclick="if (event.target === this) closePolicyModal()"
+         class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs items-center justify-center p-4 sm:p-6">
+        <div class="bg-white border border-brand-hairline max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+            <div class="bg-brand-green text-white px-6 py-4 sm:px-8 sm:py-5 flex items-center justify-between border-b border-brand-gold/40">
+                <div>
+                    <p class="text-[8.5px] font-medium uppercase tracking-editorial text-brand-gold">Vic’s Vintage Watches • Legal</p>
+                    <h3 id="policy-modal-title" class="font-serif text-2xl font-normal text-white mt-0.5">General Terms and Conditions</h3>
+                </div>
+                <button type="button" onclick="closePolicyModal()" aria-label="Close modal"
+                        class="text-white/80 hover:text-brand-gold text-2xl leading-none px-2 py-1 transition-colors">
+                    &times;
+                </button>
+            </div>
+
+            <div class="px-6 sm:px-8 py-2.5 bg-brand-alabaster border-b border-brand-hairline flex flex-wrap gap-2">
+                <button type="button" data-policy-tab="terms" onclick="openPolicyModal('terms')"
+                        class="policy-tab-btn px-3 py-1 text-[9px] font-medium uppercase tracking-editorial bg-brand-green text-white transition-colors">
+                    Terms &amp; Conditions
+                </button>
+                <button type="button" data-policy-tab="privacy" onclick="openPolicyModal('privacy')"
+                        class="policy-tab-btn px-3 py-1 text-[9px] font-medium uppercase tracking-editorial bg-white border border-brand-hairline text-brand-charcoal transition-colors">
+                    Data Privacy
+                </button>
+                <button type="button" data-policy-tab="cancellation" onclick="openPolicyModal('cancellation')"
+                        class="policy-tab-btn px-3 py-1 text-[9px] font-medium uppercase tracking-editorial bg-white border border-brand-hairline text-brand-charcoal transition-colors">
+                    Cancellation Policy
+                </button>
+            </div>
+
+            <div id="policy-modal-body" class="p-6 sm:p-8 overflow-y-auto space-y-4 text-xs sm:text-sm font-light text-brand-charcoal leading-relaxed"></div>
+
+            <div class="px-6 sm:px-8 py-3.5 bg-brand-alabaster border-t border-brand-hairline flex items-center justify-between text-[10px] text-brand-muted">
+                <span>Krommejak 5, 301, 8011 NP Zwolle, NL • KvK: 84253924 • +31 6 83761651</span>
+                <button type="button" onclick="closePolicyModal()" class="uppercase tracking-editorial font-medium text-brand-green hover:underline">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== COMPLETE CLIENT-SIDE INTERACTIVITY & HOROLOGY RENDERING ==================== -->
+    <script>
+        const VVW_POLICIES = {
+            terms: {
+                title: 'General Terms and Conditions',
+                html: `
+                    <div class="bg-brand-alabaster border border-brand-hairline p-4 text-xs space-y-1">
+                        <p class="font-medium text-brand-obsidian">Vic’s Vintage Watches</p>
+                        <p>Krommejak 5, 301, 8011 NP Zwolle, The Netherlands</p>
+                        <p>KvK: 84253924 • Tel.: +31 6 83761651</p>
+                    </div>
+                    <h4 class="font-serif text-lg text-brand-obsidian pt-1">1. Scope and Applicability</h4>
+                    <p>These General Terms and Conditions apply to all offers, orders, and purchase agreements concluded with Vic’s Vintage Watches via our website, direct inquiry, or third-party marketplaces such as Chrono24.</p>
+                    <h4 class="font-serif text-lg text-brand-obsidian pt-1">2. Nature of Vintage Timepieces</h4>
+                    <p>All watches offered are pre-owned vintage mechanical or automatic timepieces unless explicitly stated otherwise. Natural signs of age, dial or hand patina, light case wear, and vintage amplitude variations are inherent characteristics of authentic vintage watches and do not constitute defects. Water resistance is never guaranteed due to age.</p>
+                    <h4 class="font-serif text-lg text-brand-obsidian pt-1">3. Prices, Payment, and Escrow</h4>
+                    <p>All listed prices are stated in Euros (EUR) and exclude shipping costs unless explicitly indicated. Orders are dispatched only after full payment has been received or confirmed via Chrono24 Trusted Checkout.</p>
+                    <h4 class="font-serif text-lg text-brand-obsidian pt-1">4. Insured Shipping and Risk</h4>
+                    <p>Every watch is securely packaged and dispatched via insured, trackable courier service within 24 business hours of payment confirmation. Risk of loss or damage transfers to the buyer upon documented delivery.</p>
+                    <h4 class="font-serif text-lg text-brand-obsidian pt-1">5. Governing Law</h4>
+                    <p>All legal relationships and agreements with Vic’s Vintage Watches are governed exclusively by the laws of the Netherlands.</p>
+                `
+            },
+            privacy: {
+                title: 'Data Privacy Policy',
+                html: `
+                    <div class="bg-brand-alabaster border border-brand-hairline p-4 text-xs space-y-1">
+                        <p class="font-medium text-brand-obsidian">Data Controller: Vic’s Vintage Watches</p>
+                        <p>Krommejak 5, 301, 8011 NP Zwolle, The Netherlands</p>
+                        <p>KvK: 84253924 • Tel.: +31 6 83761651</p>
+                    </div>
+                    <h4 class="font-serif text-lg text-brand-obsidian pt-1">1. Personal Data Collected</h4>
+                    <p>We process only the personal information necessary to handle your inquiry or fulfill your order, including your full name, billing and delivery address, email address, telephone number, and transaction confirmation details.</p>
+                    <h4 class="font-serif text-lg text-brand-obsidian pt-1">2. Purpose and Legal Basis (GDPR)</h4>
+                    <p>Your personal data is processed strictly under Article 6(1)(b) and (c) of the EU General Data Protection Regulation (GDPR) to perform our sales contract, arrange insured courier delivery, provide customer support, and comply with Dutch statutory fiscal retention duties.</p>
+                    <h4 class="font-serif text-lg text-brand-obsidian pt-1">3. Data Sharing and Retention</h4>
+                    <p>We never sell or rent your personal data. Information is shared exclusively with essential fulfillment partners (such as insured shipping carriers and payment/escrow providers) and retained only for the period required by Dutch tax law.</p>
+                    <h4 class="font-serif text-lg text-brand-obsidian pt-1">4. Your Rights Under GDPR</h4>
+                    <p>You have the right to request access to, rectification of, or erasure of your personal data by contacting Vic’s Vintage Watches at Krommejak 5, 301, 8011 NP Zwolle, The Netherlands, or by calling +31 6 83761651.</p>
+                `
+            },
+            cancellation: {
+                title: 'Cancellation Policy',
+                html: `
+                    <div class="bg-brand-alabaster border border-brand-hairline p-4 text-xs space-y-1">
+                        <p class="font-medium text-brand-obsidian">Statutory Right of Withdrawal (EU Consumers)</p>
+                        <p>Vic’s Vintage Watches • Krommejak 5, 301, 8011 NP Zwolle, The Netherlands</p>
+                        <p>KvK: 84253924 • Tel.: +31 6 83761651</p>
+                    </div>
+                    <h4 class="font-serif text-lg text-brand-obsidian pt-1">1. 14-Day Withdrawal Period</h4>
+                    <p>Private consumers residing within the European Union have the statutory right to withdraw from a distance purchase within <strong>14 calendar days</strong> without giving any reason. The withdrawal period expires 14 days after the day on which you, or a third party designated by you, take physical possession of the watch.</p>
+                    <h4 class="font-serif text-lg text-brand-obsidian pt-1">2. How to Notify Us</h4>
+                    <p>To exercise your right of withdrawal, send an unequivocal written statement to <strong>Vic’s Vintage Watches</strong> (Krommejak 5, 301, 8011 NP Zwolle, The Netherlands • Tel.: +31 6 83761651) or through the Chrono24 order message thread before the 14-day period expires.</p>
+                    <h4 class="font-serif text-lg text-brand-obsidian pt-1">3. Return Shipment and Refund</h4>
+                    <p>You must return the watch unworn, unaltered, with all original links, straps, and accessories included, via <strong>fully insured, trackable shipping</strong> at your own expense within 14 days of notifying us. Once received and inspected in its original condition, we will reimburse your payment within 14 days.</p>
+                `
+            }
+        };
+
+        function openPolicyModal(key) {
+            const modal = document.getElementById('policy-modal');
+            const titleEl = document.getElementById('policy-modal-title');
+            const bodyEl = document.getElementById('policy-modal-body');
+            const policy = VVW_POLICIES[key];
+            if (!modal || !titleEl || !bodyEl || !policy) return;
+
+            titleEl.textContent = policy.title;
+            bodyEl.innerHTML = policy.html;
+            bodyEl.scrollTop = 0;
+
+            document.querySelectorAll('.policy-tab-btn').forEach(btn => {
+                const isActive = btn.dataset.policyTab === key;
+                btn.classList.toggle('bg-brand-green', isActive);
+                btn.classList.toggle('text-white', isActive);
+                btn.classList.toggle('bg-white', !isActive);
+                btn.classList.toggle('border', !isActive);
+                btn.classList.toggle('border-brand-hairline', !isActive);
+                btn.classList.toggle('text-brand-charcoal', !isActive);
+            });
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePolicyModal() {
+            const modal = document.getElementById('policy-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closePolicyModal();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const yearEl = document.getElementById('footer-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            const menuBtn = document.getElementById('menu-drawer-btn');
+            const menuDrawer = document.getElementById('rolex-menu-drawer');
+            const burgerLine1 = document.getElementById('burger-line-1');
+            const burgerLine2 = document.getElementById('burger-line-2');
+
+            function toggleMenuDrawer(forceState) {
+                if (!menuDrawer || !menuBtn) return;
+                const isOpen = typeof forceState === 'boolean' ? forceState : menuDrawer.classList.contains('hidden');
+                menuDrawer.classList.toggle('hidden', !isOpen);
+                menuBtn.setAttribute('aria-expanded', String(isOpen));
+                if (burgerLine1 && burgerLine2) {
+                    burgerLine1.style.transform = isOpen ? 'translateY(3px) rotate(45deg)' : '';
+                    burgerLine2.style.width = isOpen ? '16px' : '';
+                    burgerLine2.style.transform = isOpen ? 'translateY(-3px) rotate(-45deg)' : '';
+                }
+            }
+
+            menuBtn?.addEventListener('click', () => toggleMenuDrawer());
+            document.querySelectorAll('.menu-drawer-link').forEach(link => {
+                link.addEventListener('click', () => toggleMenuDrawer(false));
+            });
+
+            const heroBgVideo = document.getElementById('hero-bg-video');
+            const reelCanvas = document.getElementById('hero-reel-canvas');
+
+            if (heroBgVideo) {
+                heroBgVideo.muted = true;
+                heroBgVideo.volume = 0;
+                const activateVideo = () => {
+                    heroBgVideo.classList.remove('opacity-0');
+                    heroBgVideo.classList.add('opacity-65');
+                    if (reelCanvas) reelCanvas.classList.add('hidden');
+                    heroBgVideo.play().catch(() => {});
+                };
+                heroBgVideo.addEventListener('loadeddata', activateVideo);
+                heroBgVideo.addEventListener('canplay', activateVideo);
+            }
+
+            function animateHeroMacroReel(timestamp) {
+                if (!reelCanvas || reelCanvas.classList.contains('hidden')) return;
+                const rect = reelCanvas.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const w = Math.max(320, Math.round(rect.width || 1200));
+                const h = Math.max(400, Math.round(rect.height || 640));
+
+                if (reelCanvas.width !== w * dpr || reelCanvas.height !== h * dpr) {
+                    reelCanvas.width = w * dpr;
+                    reelCanvas.height = h * dpr;
+                }
+
+                const ctx = reelCanvas.getContext('2d');
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.clearRect(0, 0, w, h);
+
+                const t = (timestamp || 0) * 0.001;
+                const cx = w * 0.56 + Math.sin(t * 0.45) * 32;
+                const cy = h * 0.50 + Math.cos(t * 0.35) * 16;
+                const baseR = Math.min(w, h) * (0.54 + Math.sin(t * 0.3) * 0.045);
+
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(-0.22 + Math.sin(t * 0.25) * 0.08);
+
+                for (let dir of [-1, 1]) {
+                    for (let row = 0; row < 5; row++) {
+                        const y = dir * (baseR * 0.86 + row * baseR * 0.14) - (dir === -1 ? baseR * 0.13 : 0);
+                        const linkW = baseR * (0.86 - row * 0.03);
+                        ctx.fillStyle = 'rgba(195, 197, 202, 0.42)';
+                        ctx.strokeStyle = 'rgba(110, 112, 118, 0.32)';
+                        ctx.lineWidth = 1.4;
+                        ctx.fillRect(-linkW / 2, y, linkW, baseR * 0.13);
+                        ctx.strokeRect(-linkW / 2, y, linkW, baseR * 0.13);
+                    }
+                }
+
+                const caseGrad = ctx.createLinearGradient(-baseR, -baseR, baseR, baseR);
+                caseGrad.addColorStop(0, 'rgba(215, 217, 222, 0.65)');
+                caseGrad.addColorStop(0.5, 'rgba(245, 246, 248, 0.78)');
+                caseGrad.addColorStop(1, 'rgba(175, 177, 184, 0.60)');
+                ctx.fillStyle = caseGrad;
+                ctx.strokeStyle = 'rgba(105, 108, 114, 0.38)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(-baseR * 0.64, -baseR * 1.15, baseR * 1.28, baseR * 2.3, baseR * 0.36);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.strokeStyle = 'rgba(130, 133, 140, 0.42)';
+                ctx.lineWidth = baseR * 0.08;
+                ctx.beginPath();
+                ctx.arc(0, 0, baseR * 0.88, 0, Math.PI * 2);
+                ctx.stroke();
+
+                const sweepAngle = t * 0.7;
+                const dialGrad = ctx.createRadialGradient(
+                    Math.cos(sweepAngle) * baseR * 0.28,
+                    Math.sin(sweepAngle) * baseR * 0.28,
+                    baseR * 0.04,
+                    0, 0, baseR * 0.84
+                );
+                dialGrad.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
+                dialGrad.addColorStop(0.5, 'rgba(222, 222, 218, 0.78)');
+                dialGrad.addColorStop(1, 'rgba(190, 190, 184, 0.72)');
+                ctx.fillStyle = dialGrad;
+                ctx.beginPath();
+                ctx.arc(0, 0, baseR * 0.84, 0, Math.PI * 2);
+                ctx.fill();
+
+                for (let i = 0; i < 60; i++) {
+                    const a = (i * Math.PI) / 30 - Math.PI / 2;
+                    const isHour = i % 5 === 0;
+                    const r1 = baseR * (isHour ? 0.62 : 0.75);
+                    const r2 = baseR * 0.80;
+                    ctx.strokeStyle = isHour ? 'rgba(197, 160, 89, 0.68)' : 'rgba(70, 72, 76, 0.34)';
+                    ctx.lineWidth = isHour ? 6 : 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1);
+                    ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2);
+                    ctx.stroke();
+                }
+
+                ctx.fillStyle = 'rgba(40, 42, 46, 0.36)';
+                ctx.font = `600 ${Math.round(baseR * 0.11)}px "Plus Jakarta Sans", sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.fillText('SEIKO', 0, -baseR * 0.36);
+
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+                ctx.strokeStyle = 'rgba(197, 160, 89, 0.72)';
+                ctx.lineWidth = 2.5;
+                ctx.fillRect(baseR * 0.26, -baseR * 0.08, baseR * 0.32, baseR * 0.16);
+                ctx.strokeRect(baseR * 0.26, -baseR * 0.08, baseR * 0.32, baseR * 0.16);
+
+                const now = new Date();
+                const sec = now.getSeconds() + now.getMilliseconds() / 1000;
+                const secA = (sec * Math.PI) / 30 - Math.PI / 2;
+
+                ctx.strokeStyle = 'rgba(180, 140, 68, 0.68)';
+                ctx.lineWidth = 7;
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(Math.cos(-0.65) * baseR * 0.48, Math.sin(-0.65) * baseR * 0.48);
+                ctx.moveTo(0, 0);
+                ctx.lineTo(Math.cos(0.45) * baseR * 0.68, Math.sin(0.45) * baseR * 0.68);
+                ctx.stroke();
+
+                ctx.strokeStyle = 'rgba(11, 59, 36, 0.55)';
+                ctx.lineWidth = 2.6;
+                ctx.beginPath();
+                ctx.moveTo(-Math.cos(secA) * baseR * 0.18, -Math.sin(secA) * baseR * 0.18);
+                ctx.lineTo(Math.cos(secA) * baseR * 0.76, Math.sin(secA) * baseR * 0.76);
+                ctx.stroke();
+
+                ctx.restore();
+                requestAnimationFrame(animateHeroMacroReel);
+            }
+            requestAnimationFrame(animateHeroMacroReel);
+
+            const heroDialCanvas = document.getElementById('hero-dial-canvas');
+            const digitalClockEl = document.getElementById('live-digital-clock');
+            const daysShort = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+
+            function drawHeroDial() {
+                if (!heroDialCanvas) return;
+                const rect = heroDialCanvas.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const size = Math.max(220, Math.round(rect.width || 256));
+
+                if (heroDialCanvas.width !== size * dpr || heroDialCanvas.height !== size * dpr) {
+                    heroDialCanvas.width = size * dpr;
+                    heroDialCanvas.height = size * dpr;
+                }
+
+                const ctx = heroDialCanvas.getContext('2d');
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.clearRect(0, 0, size, size);
+
+                const cx = size / 2;
+                const cy = size / 2;
+                const outerR = size * 0.455;
+
+                const bezelGrad = ctx.createLinearGradient(cx - outerR, cy - outerR, cx + outerR, cy + outerR);
+                bezelGrad.addColorStop(0, '#F6F7F9');
+                bezelGrad.addColorStop(0.5, '#C8CBD0');
+                bezelGrad.addColorStop(1, '#8D9097');
+                ctx.fillStyle = bezelGrad;
+                ctx.strokeStyle = '#686B72';
+                ctx.lineWidth = 1.1;
+                ctx.beginPath();
+                ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                const dialR = outerR * 0.875;
+
+                const fluteCount = 84;
+                for (let f = 0; f < fluteCount; f++) {
+                    const a = (f * Math.PI * 2) / fluteCount;
+                    ctx.strokeStyle = f % 2 === 0 ? 'rgba(255, 255, 255, 0.88)' : 'rgba(72, 75, 82, 0.55)';
+                    ctx.lineWidth = 1.45;
+                    ctx.beginPath();
+                    ctx.moveTo(cx + Math.cos(a) * (dialR * 1.01), cy + Math.sin(a) * (dialR * 1.01));
+                    ctx.lineTo(cx + Math.cos(a) * (outerR * 0.992), cy + Math.sin(a) * (outerR * 0.992));
+                    ctx.stroke();
+                }
+
+                ctx.strokeStyle = '#E6E8EC';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.arc(cx, cy, dialR * 1.01, 0, Math.PI * 2);
+                ctx.stroke();
+
+                const dialGrad = ctx.createRadialGradient(cx - dialR * 0.22, cy - dialR * 0.25, dialR * 0.04, cx, cy, dialR);
+                dialGrad.addColorStop(0, '#18643E');
+                dialGrad.addColorStop(0.58, '#0B3B24');
+                dialGrad.addColorStop(1, '#062214');
+                ctx.fillStyle = dialGrad;
+                ctx.beginPath();
+                ctx.arc(cx, cy, dialR, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(cx, cy, dialR, 0, Math.PI * 2);
+                ctx.clip();
+                const sheenGrad = ctx.createConicGradient(-0.6, cx, cy);
+                sheenGrad.addColorStop(0, 'rgba(255,255,255,0)');
+                sheenGrad.addColorStop(0.12, 'rgba(255,255,255,0.09)');
+                sheenGrad.addColorStop(0.25, 'rgba(255,255,255,0)');
+                sheenGrad.addColorStop(0.62, 'rgba(255,255,255,0.07)');
+                sheenGrad.addColorStop(0.75, 'rgba(255,255,255,0)');
+                sheenGrad.addColorStop(1, 'rgba(255,255,255,0)');
+                ctx.fillStyle = sheenGrad;
+                ctx.fillRect(cx - dialR, cy - dialR, dialR * 2, dialR * 2);
+                ctx.restore();
+
+                const outerTrackR = dialR * 0.935;
+                const innerTrackR = dialR * 0.86;
+                ctx.strokeStyle = 'rgba(240, 244, 242, 0.52)';
+                ctx.lineWidth = 0.75;
+                ctx.beginPath();
+                ctx.arc(cx, cy, outerTrackR, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(cx, cy, innerTrackR, 0, Math.PI * 2);
+                ctx.stroke();
+
+                for (let i = 0; i < 60; i++) {
+                    const angle = (i * Math.PI) / 30 - Math.PI / 2;
+                    const isHour = i % 5 === 0;
+                    const midTrackR = (outerTrackR + innerTrackR) / 2;
+
+                    if (!isHour) {
+                        ctx.fillStyle = 'rgba(240, 244, 242, 0.75)';
+                        ctx.beginPath();
+                        ctx.arc(cx + Math.cos(angle) * midTrackR, cy + Math.sin(angle) * midTrackR, 0.85, 0, Math.PI * 2);
+                        ctx.fill();
+                        continue;
+                    }
+
+                    ctx.fillStyle = '#F4F6F5';
+                    ctx.beginPath();
+                    ctx.arc(cx + Math.cos(angle) * midTrackR, cy + Math.sin(angle) * midTrackR, 1.7, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    if (i === 15) continue;
+
+                    if (i === 0) {
+                        ctx.save();
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillStyle = '#F4F6F5';
+                        ctx.font = `600 ${Math.round(size * 0.068)}px "Cormorant Garamond", Georgia, serif`;
+                        ctx.fillText('XII', cx, cy - dialR * 0.70);
+                        ctx.restore();
+                    } else {
+                        const bR1 = dialR * 0.62;
+                        const bR2 = dialR * 0.815;
+                        ctx.strokeStyle = '#F4F6F5';
+                        ctx.lineWidth = (i === 30 || i === 45) ? 3.0 : 2.5;
+                        ctx.lineCap = 'butt';
+                        ctx.beginPath();
+                        ctx.moveTo(cx + Math.cos(angle) * bR1, cy + Math.sin(angle) * bR1);
+                        ctx.lineTo(cx + Math.cos(angle) * bR2, cy + Math.sin(angle) * bR2);
+                        ctx.stroke();
+                    }
+                }
+
+                ctx.save();
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = '#F4F6F5';
+                ctx.font = `700 ${Math.round(size * 0.045)}px Georgia, "Times New Roman", serif`;
+                ctx.fillText('SEIKO', cx, cy - dialR * 0.40);
+
+                const shY = cy - dialR * 0.23;
+                const shW = 9.5;
+                const shH = 7.5;
+                const shieldGrad = ctx.createLinearGradient(cx - shW, shY - shH, cx + shW, shY + shH);
+                shieldGrad.addColorStop(0, '#FFFFFF');
+                shieldGrad.addColorStop(0.5, '#D4D8DC');
+                shieldGrad.addColorStop(1, '#9BA0A6');
+
+                ctx.fillStyle = shieldGrad;
+                ctx.strokeStyle = '#1E2421';
+                ctx.lineWidth = 0.85;
+                ctx.beginPath();
+                ctx.moveTo(cx - shW, shY - shH * 0.85);
+                ctx.lineTo(cx, shY - shH);
+                ctx.lineTo(cx + shW, shY - shH * 0.85);
+                ctx.lineTo(cx + shW * 0.82, shY + shH * 0.35);
+                ctx.lineTo(cx, shY + shH);
+                ctx.lineTo(cx - shW * 0.82, shY + shH * 0.35);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#0B3B24';
+                ctx.beginPath();
+                ctx.moveTo(cx - shW * 0.72, shY - shH * 0.58);
+                ctx.lineTo(cx, shY - shH * 0.70);
+                ctx.lineTo(cx + shW * 0.72, shY - shH * 0.58);
+                ctx.lineTo(cx + shW * 0.58, shY + shH * 0.24);
+                ctx.lineTo(cx, shY + shH * 0.72);
+                ctx.lineTo(cx - shW * 0.58, shY + shH * 0.24);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#F6F8F7';
+                ctx.font = `700 ${Math.round(size * 0.031)}px "Plus Jakarta Sans", sans-serif`;
+                ctx.fillText('5', cx, shY + 0.5);
+
+                ctx.save();
+                ctx.shadowColor = 'rgba(4, 18, 11, 0.85)';
+                ctx.shadowBlur = 2;
+                ctx.shadowOffsetY = 0.8;
+                ctx.fillStyle = '#F4F6F5';
+                ctx.font = `600 ${Math.round(size * 0.029)}px "Plus Jakarta Sans", sans-serif`;
+                if ('letterSpacing' in ctx) ctx.letterSpacing = '0.09em';
+                ctx.fillText('AUTOMATIC', cx, cy + dialR * 0.38);
+                if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+                ctx.restore();
+
+                ctx.fillStyle = 'rgba(244, 246, 245, 0.65)';
+                ctx.font = `500 ${Math.round(size * 0.015)}px "Plus Jakarta Sans", sans-serif`;
+                ctx.fillText('JAPAN 7009 - 353R R', cx, cy + dialR * 0.825);
+
+                const now = new Date();
+                const dayStr = daysShort[now.getDay()];
+                const dateStr = String(now.getDate());
+                const winX = cx + dialR * 0.27;
+                const winY = cy - 10;
+                const winW = dialR * 0.55;
+                const winH = 20;
+
+                ctx.fillStyle = '#E4E6EA';
+                ctx.strokeStyle = '#3B423E';
+                ctx.lineWidth = 1.1;
+                ctx.fillRect(winX - 1.5, winY - 1.5, winW + 3, winH + 3);
+                ctx.strokeRect(winX - 1.5, winY - 1.5, winW + 3, winH + 3);
+
+                ctx.fillStyle = '#FAF9F5';
+                ctx.fillRect(winX, winY, winW, winH);
+
+                ctx.strokeStyle = '#9EA2A8';
+                ctx.lineWidth = 1.1;
+                ctx.beginPath();
+                ctx.moveTo(winX + winW * 0.60, winY);
+                ctx.lineTo(winX + winW * 0.60, winY + winH);
+                ctx.stroke();
+
+                ctx.fillStyle = now.getDay() === 0 ? '#B52424' : (now.getDay() === 6 ? '#0B3B24' : '#141414');
+                ctx.font = `700 ${Math.round(size * 0.032)}px "Plus Jakarta Sans", sans-serif`;
+                ctx.fillText(dayStr, winX + winW * 0.30, cy + 0.5);
+
+                ctx.fillStyle = '#141414';
+                ctx.font = `700 ${Math.round(size * 0.033)}px "Plus Jakarta Sans", sans-serif`;
+                ctx.fillText(dateStr, winX + winW * 0.80, cy + 0.5);
+                ctx.restore();
+
+                const ms = now.getMilliseconds();
+                const snappedMs = Math.floor(ms / 166.66) * 166.66;
+                const sec = now.getSeconds() + snappedMs / 1000;
+                const min = now.getMinutes() + sec / 60;
+                const hr = (now.getHours() % 12) + min / 60;
+
+                const hrAngle = (hr * Math.PI) / 6 - Math.PI / 2;
+                const minAngle = (min * Math.PI) / 30 - Math.PI / 2;
+                const secAngle = (sec * Math.PI) / 30 - Math.PI / 2;
+
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(hrAngle);
+                ctx.fillStyle = '#E8ECEA';
+                ctx.strokeStyle = '#2B302D';
+                ctx.lineWidth = 0.75;
+                ctx.beginPath();
+                ctx.moveTo(-5, -2.1);
+                ctx.lineTo(dialR * 0.49, -1.7);
+                ctx.lineTo(dialR * 0.53, 0);
+                ctx.lineTo(dialR * 0.49, 1.7);
+                ctx.lineTo(-5, 2.1);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = '#F7FAF8';
+                ctx.fillRect(4, -0.7, dialR * 0.41, 1.4);
+                ctx.restore();
+
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(minAngle);
+                ctx.fillStyle = '#E8ECEA';
+                ctx.strokeStyle = '#2B302D';
+                ctx.lineWidth = 0.7;
+                ctx.beginPath();
+                ctx.moveTo(-7, -1.6);
+                ctx.lineTo(dialR * 0.73, -1.2);
+                ctx.lineTo(dialR * 0.77, 0);
+                ctx.lineTo(dialR * 0.73, 1.2);
+                ctx.lineTo(-7, 1.6);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = '#F7FAF8';
+                ctx.fillRect(5, -0.55, dialR * 0.63, 1.1);
+                ctx.restore();
+
+                ctx.strokeStyle = '#E4E9E6';
+                ctx.lineWidth = 1.05;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(cx - Math.cos(secAngle) * (dialR * 0.21), cy - Math.sin(secAngle) * (dialR * 0.21));
+                ctx.lineTo(cx + Math.cos(secAngle) * (dialR * 0.85), cy + Math.sin(secAngle) * (dialR * 0.85));
+                ctx.stroke();
+
+                ctx.fillStyle = '#ECEEF1';
+                ctx.strokeStyle = '#2B2E32';
+                ctx.lineWidth = 0.8;
+                ctx.beginPath();
+                ctx.arc(cx, cy, 3.2, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                if (digitalClockEl) {
+                    const hh = String(now.getHours()).padStart(2, '0');
+                    const mm = String(now.getMinutes()).padStart(2, '0');
+                    const ss = String(now.getSeconds()).padStart(2, '0');
+                    digitalClockEl.textContent = `${hh}:${mm}:${ss}`;
+                }
+
+                requestAnimationFrame(drawHeroDial);
+            }
+            requestAnimationFrame(drawHeroDial);
+
+            function renderStudioWatchCard(canvasId, variant) {
+                const canvas = document.getElementById(canvasId);
+                if (!canvas) return;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const size = 480;
+                canvas.width = size * dpr;
+                canvas.height = size * dpr;
+                const ctx = canvas.getContext('2d');
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.clearRect(0, 0, size, size);
+
+                const cx = size / 2;
+                const cy = size / 2;
+                const r = 138;
+
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(-0.18);
+
+                if (variant === 'seiko') {
+                    for (let dir of [-1, 1]) {
+                        for (let row = 0; row < 5; row++) {
+                            const y = dir * (r * 0.96 + row * 24) - (dir === -1 ? 22 : 0);
+                            const w = 136 - row * 4;
+                            ctx.fillStyle = '#D5D7DB';
+                            ctx.strokeStyle = '#7E8187';
+                            ctx.lineWidth = 1.2;
+                            ctx.fillRect(-w / 2, y, w, 22);
+                            ctx.strokeRect(-w / 2, y, w, 22);
+                            ctx.fillStyle = '#ECEEF1';
+                            ctx.fillRect(-w * 0.24, y, w * 0.48, 22);
+                            ctx.strokeRect(-w * 0.24, y, w * 0.48, 22);
+                        }
+                    }
+
+                    const caseGrad = ctx.createLinearGradient(-r, -r, r, r);
+                    caseGrad.addColorStop(0, '#ECEEF0');
+                    caseGrad.addColorStop(0.5, '#C7C9CE');
+                    caseGrad.addColorStop(1, '#989BA1');
+                    ctx.fillStyle = caseGrad;
+                    ctx.strokeStyle = '#6C6F75';
+                    ctx.lineWidth = 1.6;
+                    ctx.beginPath();
+                    ctx.roundRect(-r * 0.92, -r * 1.12, r * 1.84, r * 2.24, 62);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.arc(0, 0, r * 0.88, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    const dialG = ctx.createRadialGradient(-25, -30, 10, 0, 0, r * 0.78);
+                    dialG.addColorStop(0, '#FFFFFF');
+                    dialG.addColorStop(1, '#DBDBD6');
+                    ctx.fillStyle = dialG;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, r * 0.78, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    for (let i = 0; i < 60; i++) {
+                        const a = (i * Math.PI) / 30 - Math.PI / 2;
+                        if (i === 0 || i === 15) continue;
+                        const h = i % 5 === 0;
+                        ctx.strokeStyle = h ? '#2E3033' : '#85878B';
+                        ctx.lineWidth = h ? 3.5 : 1;
+                        ctx.beginPath();
+                        ctx.moveTo(Math.cos(a) * r * (h ? 0.58 : 0.70), Math.sin(a) * r * (h ? 0.58 : 0.70));
+                        ctx.lineTo(Math.cos(a) * r * 0.74, Math.sin(a) * r * 0.74);
+                        ctx.stroke();
+                    }
+
+                    ctx.fillStyle = '#242629';
+                    ctx.font = '600 21px "Cormorant Garamond", serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('XII', 0, -r * 0.53);
+                    ctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText('SEIKO', 0, -r * 0.34);
+                    ctx.font = '500 9px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText('AUTOMATIC', 0, r * 0.34);
+
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.strokeStyle = '#6A6C70';
+                    ctx.fillRect(r * 0.25, -10, r * 0.44, 20);
+                    ctx.strokeRect(r * 0.25, -10, r * 0.44, 20);
+                    ctx.fillStyle = '#0B3B24';
+                    ctx.font = '600 10px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText('SAM | 4', r * 0.47, 3.5);
+
+                    ctx.strokeStyle = '#222426';
+                    ctx.lineWidth = 4.5;
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(-48, -32);
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(54, -48);
+                    ctx.stroke();
+                } else if (variant === 'omega') {
+                    for (let dir of [-1, 1]) {
+                        const y = dir === -1 ? -r * 1.95 : r * 0.92;
+                        const strapGrad = ctx.createLinearGradient(-56, 0, 56, 0);
+                        strapGrad.addColorStop(0, '#8A5632');
+                        strapGrad.addColorStop(0.5, '#B07449');
+                        strapGrad.addColorStop(1, '#7D4C2B');
+                        ctx.fillStyle = strapGrad;
+                        ctx.strokeStyle = '#5B351C';
+                        ctx.lineWidth = 1.4;
+                        ctx.fillRect(-56, y, 112, r * 1.03);
+                        ctx.strokeRect(-56, y, 112, r * 1.03);
+                        ctx.strokeStyle = 'rgba(245, 224, 198, 0.55)';
+                        ctx.setLineDash([4, 4]);
+                        ctx.beginPath();
+                        ctx.moveTo(-48, y + 6);
+                        ctx.lineTo(-48, y + r * 1.03 - 6);
+                        ctx.moveTo(48, y + 6);
+                        ctx.lineTo(48, y + r * 1.03 - 6);
+                        ctx.stroke();
+                        ctx.setLineDash([]);
+                    }
+
+                    const goldGrad = ctx.createLinearGradient(-r, -r, r, r);
+                    goldGrad.addColorStop(0, '#F1D4A7');
+                    goldGrad.addColorStop(0.5, '#D7A96E');
+                    goldGrad.addColorStop(1, '#A97B43');
+                    ctx.fillStyle = goldGrad;
+                    ctx.strokeStyle = '#8C6230';
+                    ctx.lineWidth = 1.5;
+
+                    ctx.fillRect(-74, -r * 1.06, 16, r * 2.12);
+                    ctx.strokeRect(-74, -r * 1.06, 16, r * 2.12);
+                    ctx.fillRect(58, -r * 1.06, 16, r * 2.12);
+                    ctx.strokeRect(58, -r * 1.06, 16, r * 2.12);
+
+                    ctx.fillRect(r * 0.85, -9, 10, 18);
+                    ctx.strokeRect(r * 0.85, -9, 10, 18);
+
+                    ctx.beginPath();
+                    ctx.arc(0, 0, r * 0.86, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    const dialG = ctx.createRadialGradient(-20, -25, 8, 0, 0, r * 0.78);
+                    dialG.addColorStop(0, '#FDFBF7');
+                    dialG.addColorStop(1, '#EAE4D8');
+                    ctx.fillStyle = dialG;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, r * 0.78, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    for (let i = 0; i < 60; i++) {
+                        const a = (i * Math.PI) / 30 - Math.PI / 2;
+                        if (i === 15) continue;
+                        const h = i % 5 === 0;
+                        ctx.strokeStyle = h ? '#9A6D38' : '#7C7870';
+                        ctx.lineWidth = h ? 3 : 0.8;
+                        ctx.beginPath();
+                        ctx.moveTo(Math.cos(a) * r * (h ? 0.59 : 0.71), Math.sin(a) * r * (h ? 0.59 : 0.71));
+                        ctx.lineTo(Math.cos(a) * r * 0.75, Math.sin(a) * r * 0.75);
+                        ctx.stroke();
+                    }
+
+                    ctx.fillStyle = '#8C6230';
+                    ctx.font = '600 18px "Cormorant Garamond", serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('Ω', 0, -r * 0.44);
+                    ctx.fillStyle = '#2B2927';
+                    ctx.font = '500 12px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText('OMEGA', 0, -r * 0.30);
+                    ctx.font = 'italic 15px "Cormorant Garamond", serif';
+                    ctx.fillText('Genève', 0, r * 0.36);
+
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.strokeStyle = '#9A6D38';
+                    ctx.fillRect(r * 0.42, -10, 26, 20);
+                    ctx.strokeRect(r * 0.42, -10, 26, 20);
+                    ctx.fillStyle = '#1C1B1A';
+                    ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText('25', r * 0.42 + 13, 4);
+
+                    ctx.strokeStyle = '#9A6D38';
+                    ctx.lineWidth = 3.5;
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(-46, -28);
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(54, -46);
+                    ctx.stroke();
+                } else {
+                    for (let dir of [-1, 1]) {
+                        for (let row = 0; row < 5; row++) {
+                            const y = dir * (r * 0.94 + row * 24) - (dir === -1 ? 22 : 0);
+                            const w = 132 - row * 4;
+                            const linkG = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
+                            linkG.addColorStop(0, '#B58F3D');
+                            linkG.addColorStop(0.5, '#E8CE8B');
+                            linkG.addColorStop(1, '#9D792E');
+                            ctx.fillStyle = linkG;
+                            ctx.strokeStyle = '#7D5E1E';
+                            ctx.lineWidth = 1.2;
+                            ctx.fillRect(-w / 2, y, w, 22);
+                            ctx.strokeRect(-w / 2, y, w, 22);
+                        }
+                    }
+
+                    const goldCase = ctx.createLinearGradient(-r, -r, r, r);
+                    goldCase.addColorStop(0, '#EED595');
+                    goldCase.addColorStop(0.5, '#C9A34E');
+                    goldCase.addColorStop(1, '#94732B');
+                    ctx.fillStyle = goldCase;
+                    ctx.strokeStyle = '#7D5E1E';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.roundRect(-r * 0.88, -r * 1.08, r * 1.76, r * 2.16, 56);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.arc(0, 0, r * 0.88, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                    for (let f = 0; f < 72; f++) {
+                        const a = (f * Math.PI) / 36;
+                        ctx.strokeStyle = f % 2 === 0 ? 'rgba(255,248,225,0.75)' : 'rgba(110,82,22,0.55)';
+                        ctx.lineWidth = 1.6;
+                        ctx.beginPath();
+                        ctx.moveTo(Math.cos(a) * r * 0.78, Math.sin(a) * r * 0.78);
+                        ctx.lineTo(Math.cos(a) * r * 0.88, Math.sin(a) * r * 0.88);
+                        ctx.stroke();
+                    }
+
+                    const dialG = ctx.createRadialGradient(-20, -24, 10, 0, 0, r * 0.77);
+                    dialG.addColorStop(0, '#FCF8EE');
+                    dialG.addColorStop(1, '#E6D9BA');
+                    ctx.fillStyle = dialG;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, r * 0.77, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    for (let i = 0; i < 60; i++) {
+                        const a = (i * Math.PI) / 30 - Math.PI / 2;
+                        if (i === 15) continue;
+                        const h = i % 5 === 0;
+                        ctx.strokeStyle = h ? '#9E792C' : '#7D7462';
+                        ctx.lineWidth = h ? 3.4 : 0.9;
+                        ctx.beginPath();
+                        ctx.moveTo(Math.cos(a) * r * (h ? 0.58 : 0.70), Math.sin(a) * r * (h ? 0.58 : 0.70));
+                        ctx.lineTo(Math.cos(a) * r * 0.74, Math.sin(a) * r * 0.74);
+                        ctx.stroke();
+                    }
+
+                    ctx.fillStyle = '#8C6921';
+                    ctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('CITIZEN', 0, -r * 0.36);
+                    ctx.fillStyle = '#3B362C';
+                    ctx.font = '500 8.5px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText('AUTOMATIC', 0, -r * 0.24);
+                    ctx.fillText('21 JEWELS', 0, r * 0.38);
+
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.strokeStyle = '#9E792C';
+                    ctx.fillRect(r * 0.24, -10, r * 0.45, 20);
+                    ctx.strokeRect(r * 0.24, -10, r * 0.45, 20);
+                    ctx.fillStyle = '#1C1B1A';
+                    ctx.font = '600 10px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText('SAT | 31', r * 0.465, 3.5);
+
+                    ctx.strokeStyle = '#9E792C';
+                    ctx.lineWidth = 4;
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(-46, -28);
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(52, -46);
+                    ctx.stroke();
+                }
+
+                ctx.fillStyle = '#B8BABE';
+                ctx.strokeStyle = '#2A2C30';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.arc(0, 0, 5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.restore();
+            }
+
+            renderStudioWatchCard('studio-canvas-seiko', 'seiko');
+            renderStudioWatchCard('studio-canvas-omega', 'omega');
+            renderStudioWatchCard('studio-canvas-citizen', 'citizen');
+
+            ['seiko', 'omega', 'citizen'].forEach(key => {
+                const targetImg = document.getElementById(`watch-img-${key}`);
+                const targetCanvas = document.getElementById(`studio-canvas-${key}`);
+                if (!targetImg) return;
+                const revealImage = () => {
+                    if (targetImg.naturalWidth > 0) {
+                        targetImg.classList.remove('hidden');
+                        if (targetCanvas) targetCanvas.classList.add('hidden');
+                    }
+                };
+                if (targetImg.complete) {
+                    revealImage();
+                } else {
+                    targetImg.addEventListener('load', revealImage);
+                }
+            });
+
+            const wristSlider = document.getElementById('wrist-range-input');
+            const wristDisplay = document.getElementById('wrist-value-display');
+            const sliderMinLabel = document.getElementById('slider-min-label');
+            const sliderMaxLabel = document.getElementById('slider-max-label');
+            const unitCmBtn = document.getElementById('unit-cm-btn');
+            const unitInBtn = document.getElementById('unit-in-btn');
+            const recRangeText = document.getElementById('recommended-range-text');
+            const wristProfileDesc = document.getElementById('wrist-profile-desc');
+            const selectedCaseLabel = document.getElementById('selected-case-label');
+            const coveragePercentLabel = document.getElementById('coverage-percent-label');
+            const fitVerdictLabel = document.getElementById('fit-verdict-label');
+            const caseButtons = document.querySelectorAll('.case-btn');
+            const svgWatchAssembly = document.getElementById('svg-watch-assembly');
+            const svgTopFitLabel = document.getElementById('svg-top-fit-label');
+            const svgBottomFitLabel = document.getElementById('svg-bottom-fit-label');
+
+            let currentUnit = 'cm';
+            let currentWristCm = 17.5;
+            let selectedCaseMm = 36;
+
+            function formatWrist(cmVal) {
+                if (currentUnit === 'in') {
+                    return `${(cmVal / 2.54).toFixed(2)} in`;
+                }
+                return `${cmVal.toFixed(1)} cm`;
+            }
+
+            function getWristRecommendation(cmVal) {
+                if (cmVal < 15.5) {
+                    return {
+                        range: '32–35 mm',
+                        desc: 'Slender wrist. Mid-century dress pieces around 34 mm offer refined, classic proportions with zero lug overhang.'
+                    };
+                }
+                if (cmVal <= 18.5) {
+                    return {
+                        range: '34–38 mm',
+                        desc: 'Balanced classic wrist. Timeless vintage proportions between 34 mm and 38 mm sit naturally centered without lug overhang.'
+                    };
+                }
+                return {
+                    range: '37–40 mm',
+                    desc: 'Substantial wrist. Larger vintage chronographs and cushion-case automatics around 38 mm provide ideal visual presence.'
+                };
+            }
+
+            function drawWristPreview() {
+                const topWristWidthMm = currentWristCm * 3.15;
+                const coverageRatio = Math.min(0.92, Math.max(0.38, selectedCaseMm / topWristWidthMm));
+                const pct = Math.round(coverageRatio * 100);
+
+                const baseScale = (selectedCaseMm / 36) * (17.5 / currentWristCm);
+                const clampedScale = Math.min(1.22, Math.max(0.78, baseScale));
+
+                if (svgWatchAssembly) {
+                    svgWatchAssembly.setAttribute('transform', `translate(384, 206) scale(${clampedScale.toFixed(3)})`);
+                }
+                if (svgBottomFitLabel) {
+                    svgBottomFitLabel.textContent = `${selectedCaseMm}mm case`;
+                }
+                if (svgTopFitLabel) {
+                    const rec = getWristRecommendation(currentWristCm);
+                    svgTopFitLabel.textContent = `${rec.range.replace('–', ' - ')} vintage fit`;
+                }
+
+                if (selectedCaseLabel) selectedCaseLabel.textContent = `${selectedCaseMm} mm`;
+                if (coveragePercentLabel) coveragePercentLabel.textContent = `${pct}%`;
+                if (fitVerdictLabel) {
+                    if (pct < 55) {
+                        fitVerdictLabel.textContent = 'Understated vintage dress proportion with generous wrist visibility.';
+                    } else if (pct <= 70) {
+                        fitVerdictLabel.textContent = 'Ideal golden-era vintage balance with clean cuff clearance.';
+                    } else {
+                        fitVerdictLabel.textContent = 'Bold, modern wrist presence. Check lug-to-lug span for edge clearance.';
+                    }
+                }
+            }
+
+            function updateSizingUI() {
+                if (wristDisplay) wristDisplay.textContent = formatWrist(currentWristCm);
+                if (sliderMinLabel) sliderMinLabel.textContent = currentUnit === 'cm' ? '12.0 cm' : '4.72 in';
+                if (sliderMaxLabel) sliderMaxLabel.textContent = currentUnit === 'cm' ? '23.0 cm' : '9.06 in';
+
+                const rec = getWristRecommendation(currentWristCm);
+                if (recRangeText) recRangeText.textContent = rec.range;
+                if (wristProfileDesc) wristProfileDesc.textContent = rec.desc;
+
+                drawWristPreview();
+            }
+
+            wristSlider?.addEventListener('input', (e) => {
+                currentWristCm = parseFloat(e.target.value);
+                updateSizingUI();
+            });
+
+            unitCmBtn?.addEventListener('click', () => {
+                currentUnit = 'cm';
+                unitCmBtn.classList.add('bg-brand-green', 'text-white');
+                unitCmBtn.classList.remove('text-brand-charcoal');
+                unitInBtn.classList.remove('bg-brand-green', 'text-white');
+                unitInBtn.classList.add('text-brand-charcoal');
+                updateSizingUI();
+            });
+
+            unitInBtn?.addEventListener('click', () => {
+                currentUnit = 'in';
+                unitInBtn.classList.add('bg-brand-green', 'text-white');
+                unitInBtn.classList.remove('text-brand-charcoal');
+                unitCmBtn.classList.remove('bg-brand-green', 'text-white');
+                unitCmBtn.classList.add('text-brand-charcoal');
+                updateSizingUI();
+            });
+
+            caseButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedCaseMm = parseInt(btn.dataset.case, 10);
+                    caseButtons.forEach(b => {
+                        b.classList.remove('border-brand-green', 'bg-brand-green', 'text-white');
+                        b.classList.add('border-brand-hairline', 'bg-white', 'text-brand-charcoal');
+                    });
+                    btn.classList.remove('border-brand-hairline', 'bg-white', 'text-brand-charcoal');
+                    btn.classList.add('border-brand-green', 'bg-brand-green', 'text-white');
+                    drawWristPreview();
+                });
+            });
+
+            window.addEventListener('resize', drawWristPreview);
+            updateSizingUI();
+
+            const filterBtns = document.querySelectorAll('.review-filter-btn');
+            const reviewCards = document.querySelectorAll('.review-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.dataset.filter;
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-brand-green', 'text-white');
+                        b.classList.add('bg-white', 'border', 'border-brand-hairline', 'text-brand-charcoal');
+                    });
+                    btn.classList.remove('bg-white', 'border', 'border-brand-hairline', 'text-brand-charcoal');
+                    btn.classList.add('bg-brand-green', 'text-white');
+
+                    reviewCards.forEach(card => {
+                        if (filter === 'all' || card.dataset.source === filter) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
