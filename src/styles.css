@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        /* Keep anchored sections clear of the sticky header. */
+        scroll-padding-top: 5rem;
+    }
+    body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    :focus-visible {
+        outline: 2px solid theme('colors.brand.green');
+        outline-offset: 3px;
+    }
+    footer :focus-visible,
+    .on-green :focus-visible {
+        outline-color: theme('colors.brand.gold');
+    }
+    @media (min-width: 640px) {
+        html {
+            scroll-padding-top: 7rem;
+        }
+    }
+}
+
+@layer components {
+    /* Two-state buttons: the look follows aria-pressed, so both always agree. */
+    .toggle-btn {
+        @apply inline-flex min-h-11 items-center justify-center border border-brand-hairline bg-white font-medium text-brand-charcoal transition-colors hover:border-brand-obsidian;
+    }
+    .toggle-btn[aria-pressed='true'] {
+        @apply border-brand-green bg-brand-green text-white;
+    }
+
+    .wrist-slider {
+        @apply block h-11 w-full cursor-pointer appearance-none bg-transparent;
+    }
+    .wrist-slider::-webkit-slider-runnable-track {
+        height: 2px;
+        background: #8c8c86;
+    }
+    .wrist-slider::-moz-range-track {
+        height: 2px;
+        background: #8c8c86;
+    }
+    .wrist-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 26px;
+        height: 26px;
+        margin-top: -12px;
+        border-radius: 9999px;
+        background: theme('colors.brand.green');
+        border: 4px solid #fff;
+        box-shadow: 0 0 0 1px theme('colors.brand.green');
+    }
+    .wrist-slider::-moz-range-thumb {
+        box-sizing: border-box;
+        width: 26px;
+        height: 26px;
+        border-radius: 9999px;
+        background: theme('colors.brand.green');
+        border: 4px solid #fff;
+        box-shadow: 0 0 0 1px theme('colors.brand.green');
+    }
+
+    /* Show slider focus on the thumb rather than around the whole row. */
+    .wrist-slider:focus-visible {
+        outline: none;
+    }
+    .wrist-slider:focus-visible::-webkit-slider-thumb {
+        outline: 2px solid theme('colors.brand.green');
+        outline-offset: 4px;
+    }
+    .wrist-slider:focus-visible::-moz-range-thumb {
+        outline: 2px solid theme('colors.brand.green');
+        outline-offset: 4px;
+    }
+
+    /* SVG units: the drawing is scaled down on small screens, so its label is larger there. */
+    .case-dimension-label {
+        font-size: 28px;
+    }
+    @media (min-width: 640px) {
+        .case-dimension-label {
+            font-size: 20px;
+        }
+    }
+}
